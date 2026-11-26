@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>柏元與育瑄的婚禮</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=Noto+Sans+TC:wght@400;500&family=Cormorant+Garamond:ital,wght@1,500&display=swap">
+<style>
+/* 版面概念：奈油白底，封面是深紅復古花磚牆上開出一道奈油色拱門，門內是姓名與日期；各區塊之間用一排花磚當門檻。 */
+:root {
+  --arch: #FDF5E8;
+  --head: #7A2323;
+  --gold: #94692A;
+  --bg: #FDF6EA;
+  --surface: #F6EAD7;
+  --fg: #4E2420;
+  --muted: #7A5A52;
+  --line: #E4D2B8;
+  --accent: #9B2C2C;
+  --accent-ink: #FDF5E8;
+  --tile-bg: #8F2A2A;
+  --band-bg: #7E2424;
+  --band-fg: #F6E7CF;
+  --band-muted: #D8B9A0;
+  --tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%238F2A2A'/%3E%3Cg fill='none' stroke='%23F3E2C8' stroke-width='2'%3E%3Cpath d='M32 5L59 32L32 59L5 32Z'/%3E%3Ccircle cx='0' cy='0' r='10'/%3E%3Ccircle cx='64' cy='0' r='10'/%3E%3Ccircle cx='0' cy='64' r='10'/%3E%3Ccircle cx='64' cy='64' r='10'/%3E%3C/g%3E%3Cg fill='%23F3E2C8'%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3Cellipse cx='32' cy='20' rx='3.6' ry='7'/%3E%3Cellipse cx='32' cy='44' rx='3.6' ry='7'/%3E%3Cellipse cx='20' cy='32' rx='7' ry='3.6'/%3E%3Cellipse cx='44' cy='32' rx='7' ry='3.6'/%3E%3Ccircle cx='0' cy='0' r='4'/%3E%3Ccircle cx='64' cy='0' r='4'/%3E%3Ccircle cx='0' cy='64' r='4'/%3E%3Ccircle cx='64' cy='64' r='4'/%3E%3C/g%3E%3C/svg%3E");
+  --serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --latin: "Cormorant Garamond", "Times New Roman", serif;
+}
+/* 喜帖固定使用淺色版，不跟隨裝置的深色模式（下面兩組深色設定已停用） */
+@media (prefers-color-scheme: dark) and (min-width: 99999px) {
+  :root:not([data-theme="light"]) {
+    --arch: #2A1B18;
+    --head: #F1E4D2;
+    --gold: #D8B070;
+    --bg: #1F1412;
+    --surface: #2A1B18;
+    --fg: #F1E4D2;
+    --muted: #BFA899;
+    --line: #46302B;
+    --accent: #E5736A;
+    --accent-ink: #1F1412;
+    --tile-bg: #6E221E;
+    --band-bg: #170E0C;
+    --band-fg: #F1E4D2;
+    --band-muted: #BFA899;
+    --tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%236E221E'/%3E%3Cg fill='none' stroke='%23D9B99A' stroke-width='1.6'%3E%3Cpath d='M32 5L59 32L32 59L5 32Z'/%3E%3Ccircle cx='0' cy='0' r='10'/%3E%3Ccircle cx='64' cy='0' r='10'/%3E%3Ccircle cx='0' cy='64' r='10'/%3E%3Ccircle cx='64' cy='64' r='10'/%3E%3C/g%3E%3Cg fill='%23D9B99A'%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3Cellipse cx='32' cy='20' rx='3.6' ry='7'/%3E%3Cellipse cx='32' cy='44' rx='3.6' ry='7'/%3E%3Cellipse cx='20' cy='32' rx='7' ry='3.6'/%3E%3Cellipse cx='44' cy='32' rx='7' ry='3.6'/%3E%3Ccircle cx='0' cy='0' r='4'/%3E%3Ccircle cx='64' cy='0' r='4'/%3E%3Ccircle cx='0' cy='64' r='4'/%3E%3Ccircle cx='64' cy='64' r='4'/%3E%3C/g%3E%3C/svg%3E");
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark-disabled"] {
+  --arch: #2A1B18;
+  --head: #F1E4D2;
+  --gold: #D8B070;
+  --bg: #1F1412;
+  --surface: #2A1B18;
+  --fg: #F1E4D2;
+  --muted: #BFA899;
+  --line: #46302B;
+  --accent: #E5736A;
+  --accent-ink: #1F1412;
+  --tile-bg: #6E221E;
+  --band-bg: #170E0C;
+  --band-fg: #F1E4D2;
+  --band-muted: #BFA899;
+  --tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%236E221E'/%3E%3Cg fill='none' stroke='%23D9B99A' stroke-width='1.6'%3E%3Cpath d='M32 5L59 32L32 59L5 32Z'/%3E%3Ccircle cx='0' cy='0' r='10'/%3E%3Ccircle cx='64' cy='0' r='10'/%3E%3Ccircle cx='0' cy='64' r='10'/%3E%3Ccircle cx='64' cy='64' r='10'/%3E%3C/g%3E%3Cg fill='%23D9B99A'%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3Cellipse cx='32' cy='20' rx='3.6' ry='7'/%3E%3Cellipse cx='32' cy='44' rx='3.6' ry='7'/%3E%3Cellipse cx='20' cy='32' rx='7' ry='3.6'/%3E%3Cellipse cx='44' cy='32' rx='7' ry='3.6'/%3E%3Ccircle cx='0' cy='0' r='4'/%3E%3Ccircle cx='64' cy='0' r='4'/%3E%3Ccircle cx='0' cy='64' r='4'/%3E%3Ccircle cx='64' cy='64' r='4'/%3E%3C/g%3E%3C/svg%3E");
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.wrap {
+  width: 100%;
+  max-width: 44rem;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.eyebrow {
+  font-family: var(--latin);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+}
+
+/* 花磚：一排剛好一塊磚高 */
+.tile-strip {
+  height: 56px;
+  background-color: var(--tile-bg);
+  background-image: var(--tile);
+  background-size: 56px 56px;
+  background-position: center top;
+}
+
+/* ---------- 封面 ---------- */
+.hero {
+  background-color: var(--tile-bg);
+  background-image: var(--tile);
+  background-size: 56px 56px;
+  background-position: center top;
+  padding-top: 2.5rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.arch {
+  position: relative;
+  width: 100%;
+  max-width: 32rem;
+  margin-inline: auto;
+  padding: 5rem 1.5rem 3.5rem;
+  background: var(--arch);
+  border-radius: 16rem 16rem 0 0;
+  box-shadow: 0 0 0 5px rgba(253, 245, 232, 0.4);
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+  text-align: center;
+}
+.arch::before {
+  content: "";
+  position: absolute;
+  inset: 14px 14px 0;
+  border: 1.5px solid var(--accent);
+  border-bottom: 0;
+  border-radius: 15rem 15rem 0 0;
+  pointer-events: none;
+}
+.arch > * { position: relative; min-width: 0; }
+.arch .eyebrow { color: var(--gold); }
+.names {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(1rem, 5vw, 2rem);
+}
+.name {
+  writing-mode: vertical-rl;
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(2rem, 9vw, 3.1rem);
+  line-height: 1.15;
+  letter-spacing: 0.18em;
+  color: var(--head);
+}
+.name small {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 0.85rem;
+  letter-spacing: 0.4em;
+  color: var(--muted);
+  margin-block-end: 0.9rem;
+  margin-inline-start: 0.5rem;
+}
+.seal {
+  display: grid;
+  place-items: center;
+  width: clamp(2.4rem, 8vw, 3.1rem);
+  aspect-ratio: 1;
+  margin-top: 1.6rem;
+  background: #B5413C;
+  color: #FDF5E8;
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(1.4rem, 5.2vw, 1.9rem);
+  line-height: 1;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(120, 30, 30, 0.25);
+}
+.en-names {
+  font-family: var(--latin);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.15rem, 4.5vw, 1.4rem);
+  letter-spacing: 0.14em;
+  color: var(--gold);
+}
+.hero-date {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 6vw, 2.1rem);
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+.hero-date span {
+  display: block;
+  margin-top: 0.1rem;
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 0.85rem;
+  letter-spacing: 0.3em;
+  color: var(--muted);
+}
+.hero-lead { max-width: 20rem; color: var(--muted); }
+.scroll-cue {
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.95rem;
+  letter-spacing: 0.15em;
+}
+
+/* ---------- 一般區塊 ---------- */
+section { padding-block: 4.5rem; }
+.sec-head { display: grid; gap: 0.6rem; margin-bottom: 2.5rem; }
+.sec-head h2 {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(1.8rem, 6vw, 2.5rem);
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-wrap: balance;
+  color: var(--head);
+}
+.sec-head .eyebrow { color: var(--gold); }
+.intro { max-width: 34rem; color: var(--muted); margin-bottom: 2.5rem; }
+
+/* 故事時間軸：年月本身就是順序 */
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 1rem 1.5rem;
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--line);
+}
+.timeline li:last-child { border-bottom: 1px solid var(--line); }
+.tl-year {
+  font-family: var(--latin);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 2.2rem;
+  line-height: 1.1;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+.tl-year span {
+  display: block;
+  margin-top: 0.3rem;
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+}
+.tl-body { display: grid; gap: 0.5rem; min-width: 0; }
+.tl-body h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.25rem;
+  letter-spacing: 0.05em;
+}
+.tl-body p { color: var(--muted); max-width: 32rem; }
+
+/* 婚禮資訊 */
+.info { background: var(--surface); }
+.when { display: grid; gap: 0.4rem; margin-bottom: 2.5rem; }
+.when .big {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(2rem, 8.5vw, 3.4rem);
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+.countdown { color: var(--muted); }
+.countdown b {
+  font-family: var(--latin);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.8rem;
+  color: var(--accent);
+  padding-inline: 0.2rem;
+}
+.schedule { list-style: none; margin: 0 0 2.5rem; padding: 0; }
+.schedule li {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 1.5rem;
+  padding-block: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+.schedule li:last-child { border-bottom: 1px solid var(--line); }
+.schedule time {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+}
+.venue { display: grid; gap: 0.5rem; margin-bottom: 1.5rem; }
+.venue h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.4rem;
+  letter-spacing: 0.05em;
+}
+.venue p { color: var(--muted); }
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.5rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  text-decoration: none;
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  border-radius: 3px;
+  border: 1px solid var(--accent);
+  cursor: pointer;
+}
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:hover { filter: brightness(1.08); }
+
+/* 主婚人 */
+.hosts-intro { max-width: 30rem; color: var(--muted); margin-bottom: 2.5rem; }
+.hosts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 3rem;
+}
+.host-side {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--accent);
+}
+.host-side h3 {
+  font-family: var(--latin);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+.host-side h3 span {
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 0.95rem;
+  letter-spacing: 0.3em;
+  color: var(--muted);
+  margin-left: 0.5rem;
+}
+.host-side ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25rem; }
+.host-side li {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(1.3rem, 5vw, 1.7rem);
+  letter-spacing: 0.15em;
+}
+#story { border-top: 1px solid var(--line); }
+
+/* 注意事項 */
+.notes { margin: 0; padding: 0; }
+.note {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 0.5rem 1.5rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.note:last-child { border-bottom: 1px solid var(--line); }
+.note dt {
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+.note dd { margin: 0; color: var(--muted); min-width: 0; }
+
+/* 回覆 */
+.rsvp { background: var(--surface); }
+.rsvp-box { display: grid; gap: 1.25rem; justify-items: start; }
+.rsvp-box p { max-width: 30rem; color: var(--muted); }
+.contact { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
+.contact code {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 1.05rem;
+  letter-spacing: 0.05em;
+  user-select: all;
+}
+.copy-state { font-size: 0.9rem; color: var(--muted); }
+
+/* 頁尾 */
+.foot {
+  background: var(--band-bg);
+  color: var(--band-fg);
+  padding-block: 3.5rem;
+}
+.foot .wrap { display: grid; gap: 0.75rem; }
+.foot .big {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  letter-spacing: 0.1em;
+}
+.foot .en-names { color: var(--band-muted); }
+.foot p:last-child { color: var(--band-muted); font-size: 0.9rem; letter-spacing: 0.1em; }
+
+@media (min-width: 720px) {
+  section { padding-block: 6rem; }
+  .hero { padding-top: 3.5rem; }
+}
+@media (max-width: 480px) {
+  .timeline li, .schedule li { grid-template-columns: 4.6rem minmax(0, 1fr); gap: 0.75rem 1rem; }
+  .note { grid-template-columns: minmax(0, 1fr); }
+  .tl-year { font-size: 1.8rem; }
+  .arch { padding-inline: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="arch">
+    <p class="eyebrow">Wedding Invitation</p>
+    <div class="names" role="img" aria-label="新郎蘇柏元，新娘劉育瑄">
+      <span class="name"><small>新郎</small>蘇柏元</span>
+      <span class="seal" aria-hidden="true">囍</span>
+      <span class="name"><small>新娘</small>劉育瑄</span>
+    </div>
+    <p class="en-names">Bor Yuan &amp; Yu Hsuan</p>
+    <h1 class="hero-date">2027.07.24<span>SATURDAY</span></h1>
+    <p class="hero-lead">我們要結婚了。誠摯邀請你，來見證我們成為一家人的這一天。</p>
+    <a class="scroll-cue" href="#hosts">往下滑，開啟喜帖</a>
+  </div>
+</header>
+
+<main>
+  <section id="hosts">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">With Our Families</p>
+        <h2>主婚人</h2>
+      </div>
+      <p class="hosts-intro">謹代表兩家人，誠摯邀請您蒞臨，一起見證這一天。</p>
+      <div class="hosts">
+        <div class="host-side">
+          <h3>Groom<span>男方</span></h3>
+          <ul>
+            <li>蘇育平</li>
+            <li>劉冠妏</li>
+          </ul>
+        </div>
+        <div class="host-side">
+          <h3>Bride<span>女方</span></h3>
+          <ul>
+            <li>劉秉洋</li>
+            <li>陳孟麗</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="story">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Our Story</p>
+        <h2>我們的故事開端</h2>
+      </div>
+      <p class="intro">他在美國，她在台灣，從沒見過面，卻有說不完的話。這幾年的片段，想在婚禮前先跟你分享。</p>
+      <ol class="timeline">
+        <li>
+          <span class="tl-year">2024<span>3 月</span></span>
+          <div class="tl-body">
+            <h3>邱比特朋友牽起的線</h3>
+            <p>他在美國，我在台灣，從沒見過面的我們卻很聊得來。可能是興趣相似，也可能是我們都有愛冒險的精神。</p>
+          </div>
+        </li>
+        <li>
+          <span class="tl-year">2024<span>8 月</span></span>
+          <div class="tl-body">
+            <h3>為彼此勇敢一次</h3>
+            <p>文字的對話讓我們越來越熟悉。我們開始想，或許可以為彼此勇敢一次。</p>
+          </div>
+        </li>
+        <li>
+          <span class="tl-year">2025<span>4 月</span></span>
+          <div class="tl-body">
+            <h3>第一次見面</h3>
+            <p>他回到台灣，我們終於見面了。像是青梅竹馬一般，依舊話不落地。</p>
+          </div>
+        </li>
+        <li>
+          <span class="tl-year">2025<span>10 月</span></span>
+          <div class="tl-body">
+            <h3>極光下的那句話</h3>
+            <p>這次換我鼓起勇氣，獨自飛到美國見他。這是我們第二次見面，在一個極光下的夜晚，他問我要不要一起過下半輩子。</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="tile-strip" aria-hidden="true"></div>
+
+  <section class="info" id="info">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">The Day</p>
+        <h2>婚禮資訊</h2>
+      </div>
+
+      <div class="when">
+        <p class="big">2027 年 7 月 24 日（六）</p>
+        <p class="countdown" id="cd" hidden>距離婚禮還有<b id="days">—</b>天</p>
+      </div>
+
+      <ul class="schedule">
+        <li><time>11:30</time><span>賓客報到、入座</span></li>
+        <li><time>12:00</time><span>婚禮儀式</span></li>
+        <li><time>12:30</time><span>午宴開席</span></li>
+        <li><time>15:00</time><span>賦歸</span></li>
+      </ul>
+
+      <div class="venue">
+        <h3>芳庭路壹號莊園</h3>
+        <p>406 台中市北屯區民政里芳庭路 1 號</p>
+      </div>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8A%B3%E5%BA%AD%E8%B7%AF%E5%A3%B9%E8%99%9F%E8%8E%8A%E5%9C%92%20%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%8C%97%E5%B1%AF%E5%8D%80%E8%8A%B3%E5%BA%AD%E8%B7%AF1%E8%99%9F" target="_blank" rel="noopener">開啟地圖導航</a>
+    </div>
+  </section>
+
+  <section id="notes">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Good to Know</p>
+        <h2>注意事項</h2>
+      </div>
+      <dl class="notes">
+        <div class="note">
+          <dt>交通</dt>
+          <dd>莊園位於台中市北屯區芳庭路，建議事先規劃路線並預留交通時間。停車與接駁資訊確認後，我們會再通知大家。</dd>
+        </div>
+        <div class="note">
+          <dt>服裝</dt>
+          <dd>輕鬆得體即可。若方便，請避開全白與全黑的穿搭，其餘顏色都歡迎。</dd>
+        </div>
+        <div class="note">
+          <dt>用餐</dt>
+          <dd>如有素食或飲食禁忌，請在回覆時一併告知，我們會請場地事先安排。</dd>
+        </div>
+        <div class="note">
+          <dt>親子同行</dt>
+          <dd>歡迎帶小朋友一起來。需要兒童座椅請於回覆時告訴我們人數與年齡。</dd>
+        </div>
+        <div class="note">
+          <dt>賀禮</dt>
+          <dd>你的出席就是最好的祝福。現場設有簽到桌，若有心意可交給櫃台。</dd>
+        </div>
+        <div class="note">
+          <dt>拍照</dt>
+          <dd>儀式進行時，請將手機轉為靜音。其餘時間歡迎自由拍照，也請把照片分享給我們。</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="rsvp" id="rsvp">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">RSVP</p>
+        <h2>出席回覆</h2>
+      </div>
+      <div class="rsvp-box">
+        <p>請在 2027 年 6 月 15 日前，用 LINE 告訴我們你是否出席、同行人數，以及任何飲食需求。</p>
+        <div class="contact">
+          <span>LINE ID</span>
+          <code id="lineid">your_line_id</code>
+          <button class="btn ghost" id="copy" type="button">複製</button>
+          <span class="copy-state" id="copystate" role="status"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="tile-strip" aria-hidden="true"></div>
+<footer class="foot">
+  <div class="wrap">
+    <p class="big">柏元 與 育瑄</p>
+    <p class="en-names">Bor Yuan &amp; Yu Hsuan</p>
+    <p>2027.07.24　期待在婚禮上見到你</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  try {
+    var target = new Date('2027-07-24T11:30:00+08:00');
+    var d = Math.ceil((target - new Date()) / 86400000);
+    if (d > 0) {
+      document.getElementById('days').textContent = d;
+      document.getElementById('cd').hidden = false;
+    }
+  } catch (e) {}
+
+  var btn = document.getElementById('copy');
+  var state = document.getElementById('copystate');
+  var idEl = document.getElementById('lineid');
+  btn.addEventListener('click', function () {
+    var text = idEl.textContent;
+    function fallback() {
+      try {
+        var r = document.createRange();
+        r.selectNodeContents(idEl);
+        var s = window.getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+        state.textContent = '已選取，請手動複製';
+      } catch (e) {}
+    }
+    try {
+      navigator.clipboard.writeText(text).then(function () {
+        state.textContent = '已複製';
+      }, fallback);
+    } catch (e) { fallback(); }
+  });
+})();
+</script>
+
+</body>
+</html>
