@@ -1,647 +1,828 @@
-<!doctype html>
-<html lang="zh-Hant">
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>柏元與育瑄的婚禮</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>蘇柏元 &amp; 劉育瑄｜The Wedding Issue 2027.07.24</title>
+<meta name="description" content="蘇柏元與劉育瑄的婚禮邀請，2027 年 7 月 24 日於芳庭路壹號莊園 B廳。">
+<meta property="og:title" content="Bor-Yuan &amp; Yu-Hsuan｜The Wedding Issue">
+<meta property="og:description" content="2027.07.24（六）芳庭路壹號莊園 B廳，誠摯邀請您。">
+<!-- 分享預覽圖：上傳圖片後取消註解並改成完整網址
+<meta property="og:image" content="https://你的帳號.github.io/你的專案/images/share.jpg"> -->
+<meta name="robots" content="noindex">
+
+<!-- =====================================================================
+     ★★★ 設定區：婚禮前要改的資料幾乎都在這裡 ★★★
+     ===================================================================== -->
+<script>
+/* ① Google 表單串接
+   formResponseUrl：把表單網址最後的 /viewform 換成 /formResponse
+   entries：表單右上角「⋮ → 取得預先填入的連結」，即可看到每題的 entry.數字 */
+const GOOGLE_FORM_CONFIG = {
+  formResponseUrl: "https://docs.google.com/forms/d/e/1FAIpQLScJPn_HPKGJ6B6devCCZaajq3XlMNvcHDLYPLM-ue04Q5w_Eg/formResponse",
+  entries: {
+    name:         "entry.348315559", // 您的姓名
+    attend:       "entry.1135364570", // 是否出席
+    partySize:    "entry.1969086898", // 出席人數（含本人）
+    vegetarian:   "entry.1937153291", // 素食人數
+    childSeats:   "entry.319175654", // 兒童座椅數量
+    companions:   "entry.1017685724", // 一起出席的親友稱呼
+    side:         "entry.1870012554", // 賓客關係
+    paper:        "entry.1676386061", // 是否需要紙本喜帖
+    postName:     "entry.689742187", // 收件姓名
+    postPhone:    "entry.776963121", // 聯絡電話
+    postAddress:  "entry.1748017504", // 收件地址
+    message:      "entry.2000654662"  // 給新人祝福的話
+  }
+  /* 注意：Google 表單若用「單選題」，選項文字必須與本頁完全相同：
+     我會出席／無法出席、男方親友／女方親友／共同朋友、需要／不需要 */
+};
+
+/* ② 網站開關與活動資料 */
+const SITE = {
+  rsvpClosed: false,        // true = 顯示「回覆已截止」
+  seatingPublished: false,  // true = 公開座位表（網址加 ?preview=seats 可先預覽）
+  // ⚠️ 以下時間為暫定，請依實際流程修改（台灣時間）
+  start: "2027-07-24T17:30:00+08:00",   // 倒數計時與行事曆開始
+  end:   "2027-07-24T21:00:00+08:00",
+  venueName: "芳庭路壹號莊園 B廳",
+  address:   "406 台中市北屯區民政里芳庭路1號"
+};
+
+/* ③ 座位表（目前是示範名單，婚禮前直接貼上正式名單）
+   area："main" 主桌｜"left" 左側（男方）｜"right" 右側（女方）
+   ⚠️ GitHub Pages 是公開網頁，即使座位表尚未公布，原始碼仍看得到名單。
+      正式名單請在公布當週再貼上，並可用暱稱或遮字（王○明）。 */
+const SEATING_DATA = [
+  { no: "主", name: "主桌",       area: "main",  guests: ["蘇柏元", "劉育瑄", "雙方家長"] },
+  { no: 1,  name: "男方親友 1",   area: "left",  guests: ["示範賓客 王大明", "示範賓客 王小美"] },
+  { no: 2,  name: "男方親友 2",   area: "left",  guests: ["示範賓客 陳志豪"] },
+  { no: 3,  name: "男方同事桌",   area: "left",  guests: ["示範賓客 林怡君"] },
+  { no: 4,  name: "大學同學桌",   area: "left",  guests: ["示範賓客 張家瑋"] },
+  { no: 5,  name: "女方親友 1",   area: "right", guests: ["示範賓客 李淑芬"] },
+  { no: 6,  name: "女方親友 2",   area: "right", guests: ["示範賓客 黃建宏"] },
+  { no: 7,  name: "女方同事桌",   area: "right", guests: ["示範賓客 吳佩珊"] },
+  { no: 8,  name: "高中同學桌",   area: "right", guests: ["示範賓客 許雅婷"] }
+];
+
+/* ④ 婚紗藝廊：目前留空。放照片時，一個 { } 是一組，例如：
+   { layout: "duo", photos: [
+     { src: "images/01.jpg", w: 3, h: 2, alt: "照片說明" },
+     { src: "images/02.jpg", w: 3, h: 2, alt: "照片說明" } ] }
+   版型："duo" 兩張橫幅錯落｜"stack" 一張大圖＋兩張並列｜"pillar" 第一張直幅在左、兩張橫幅疊在右 */
+const GALLERY = [];
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=Noto+Sans+TC:wght@400;500&family=Cormorant+Garamond:ital,wght@1,500&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
+
 <style>
-/* 版面概念：奈油白底，封面是深紅復古花磚牆上開出一道奈油色拱門，門內是姓名與日期；各區塊之間用一排花磚當門檻。 */
-:root {
-  --arch: #FDF5E8;
-  --head: #7A2323;
-  --gold: #94692A;
-  --bg: #FDF6EA;
-  --surface: #F6EAD7;
-  --fg: #4E2420;
-  --muted: #7A5A52;
-  --line: #E4D2B8;
-  --accent: #9B2C2C;
-  --accent-ink: #FDF5E8;
-  --tile-bg: #8F2A2A;
-  --band-bg: #7E2424;
-  --band-fg: #F6E7CF;
-  --band-muted: #D8B9A0;
-  --tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%238F2A2A'/%3E%3Cg fill='none' stroke='%23F3E2C8' stroke-width='2'%3E%3Cpath d='M32 5L59 32L32 59L5 32Z'/%3E%3Ccircle cx='0' cy='0' r='10'/%3E%3Ccircle cx='64' cy='0' r='10'/%3E%3Ccircle cx='0' cy='64' r='10'/%3E%3Ccircle cx='64' cy='64' r='10'/%3E%3C/g%3E%3Cg fill='%23F3E2C8'%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3Cellipse cx='32' cy='20' rx='3.6' ry='7'/%3E%3Cellipse cx='32' cy='44' rx='3.6' ry='7'/%3E%3Cellipse cx='20' cy='32' rx='7' ry='3.6'/%3E%3Cellipse cx='44' cy='32' rx='7' ry='3.6'/%3E%3Ccircle cx='0' cy='0' r='4'/%3E%3Ccircle cx='64' cy='0' r='4'/%3E%3Ccircle cx='0' cy='64' r='4'/%3E%3Ccircle cx='64' cy='64' r='4'/%3E%3C/g%3E%3C/svg%3E");
-  --serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
-  --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-  --latin: "Cormorant Garamond", "Times New Roman", serif;
+:root{
+  --paper:#FAF8F5; --ink:#1C1C1C; --muted:#6B655E; --line:#D8D1C7;
+  --gold:#A98F62; --gold-deep:#7D6741; --sage:#9AA89A; --mauve:#B7A1A6; --mist:#9FADB8;
+  --en:"Playfair Display","Noto Serif TC",serif;
+  --en2:"Cormorant Garamond","Noto Serif TC",serif;
+  --serif:"Noto Serif TC","Songti TC",serif;
+  --sans:"Noto Sans TC","PingFang TC",sans-serif;
+  --gutter:22px;
 }
-/* 喜帖固定使用淺色版，不跟隨裝置的深色模式（下面兩組深色設定已停用） */
-@media (prefers-color-scheme: dark) and (min-width: 99999px) {
-  :root:not([data-theme="light"]) {
-    --arch: #2A1B18;
-    --head: #F1E4D2;
-    --gold: #D8B070;
-    --bg: #1F1412;
-    --surface: #2A1B18;
-    --fg: #F1E4D2;
-    --muted: #BFA899;
-    --line: #46302B;
-    --accent: #E5736A;
-    --accent-ink: #1F1412;
-    --tile-bg: #6E221E;
-    --band-bg: #170E0C;
-    --band-fg: #F1E4D2;
-    --band-muted: #BFA899;
-    --tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%236E221E'/%3E%3Cg fill='none' stroke='%23D9B99A' stroke-width='1.6'%3E%3Cpath d='M32 5L59 32L32 59L5 32Z'/%3E%3Ccircle cx='0' cy='0' r='10'/%3E%3Ccircle cx='64' cy='0' r='10'/%3E%3Ccircle cx='0' cy='64' r='10'/%3E%3Ccircle cx='64' cy='64' r='10'/%3E%3C/g%3E%3Cg fill='%23D9B99A'%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3Cellipse cx='32' cy='20' rx='3.6' ry='7'/%3E%3Cellipse cx='32' cy='44' rx='3.6' ry='7'/%3E%3Cellipse cx='20' cy='32' rx='7' ry='3.6'/%3E%3Cellipse cx='44' cy='32' rx='7' ry='3.6'/%3E%3Ccircle cx='0' cy='0' r='4'/%3E%3Ccircle cx='64' cy='0' r='4'/%3E%3Ccircle cx='0' cy='64' r='4'/%3E%3Ccircle cx='64' cy='64' r='4'/%3E%3C/g%3E%3C/svg%3E");
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark-disabled"] {
-  --arch: #2A1B18;
-  --head: #F1E4D2;
-  --gold: #D8B070;
-  --bg: #1F1412;
-  --surface: #2A1B18;
-  --fg: #F1E4D2;
-  --muted: #BFA899;
-  --line: #46302B;
-  --accent: #E5736A;
-  --accent-ink: #1F1412;
-  --tile-bg: #6E221E;
-  --band-bg: #170E0C;
-  --band-fg: #F1E4D2;
-  --band-muted: #BFA899;
-  --tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%236E221E'/%3E%3Cg fill='none' stroke='%23D9B99A' stroke-width='1.6'%3E%3Cpath d='M32 5L59 32L32 59L5 32Z'/%3E%3Ccircle cx='0' cy='0' r='10'/%3E%3Ccircle cx='64' cy='0' r='10'/%3E%3Ccircle cx='0' cy='64' r='10'/%3E%3Ccircle cx='64' cy='64' r='10'/%3E%3C/g%3E%3Cg fill='%23D9B99A'%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3Cellipse cx='32' cy='20' rx='3.6' ry='7'/%3E%3Cellipse cx='32' cy='44' rx='3.6' ry='7'/%3E%3Cellipse cx='20' cy='32' rx='7' ry='3.6'/%3E%3Cellipse cx='44' cy='32' rx='7' ry='3.6'/%3E%3Ccircle cx='0' cy='0' r='4'/%3E%3Ccircle cx='64' cy='0' r='4'/%3E%3Ccircle cx='0' cy='64' r='4'/%3E%3Ccircle cx='64' cy='64' r='4'/%3E%3C/g%3E%3C/svg%3E");
-  color-scheme: dark;
-}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 15.5px/1.95 var(--sans);overflow-x:hidden}
+body.locked{overflow:hidden}
+img{display:block;max-width:100%}
+h1,h2,h3,p,figure,blockquote{margin:0}
+h2,h3{font-weight:500}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold-deep);outline-offset:3px}
+[hidden]{display:none!important}
 
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--sans);
-  font-size: 16px;
-  line-height: 1.85;
-  -webkit-font-smoothing: antialiased;
+/* ---------- 開屏封面 ---------- */
+#cover{position:fixed;inset:0;z-index:50;background:var(--paper);overflow:hidden;touch-action:none;
+  transform-origin:left center;transition:transform 1s cubic-bezier(.7,0,.2,1),opacity 1s ease}
+#cover.open{transform:perspective(1600px) rotateY(-100deg);opacity:0;pointer-events:none}
+/* 照片靠下擺放，上方留白給刊頭；邊緣淡出融入底色 */
+#cover{background:linear-gradient(#FAF8F5,#E4E5E4 40%,#DCDEDE)}
+.cover-img{position:absolute;bottom:0;left:50%;height:100%;width:auto;max-width:none;aspect-ratio:2/3;transform:translate(-56%,10%);
+  -webkit-mask-image:linear-gradient(transparent,#000 22%),linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(transparent,#000 22%),linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+#cover::after{content:"";position:absolute;inset:auto 0 0;height:24%;pointer-events:none;background:linear-gradient(rgba(250,248,245,0),rgba(250,248,245,.94) 72%)}
+.cover-inner{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:space-between;text-align:center;
+  padding:max(16px,env(safe-area-inset-top)) var(--gutter) max(16px,env(safe-area-inset-bottom))}
+.masthead{font-family:var(--en);font-weight:400;font-size:min(28vw,13vh,11rem);line-height:1;letter-spacing:.02em;margin-top:28px}
+.cover-sub{font:400 clamp(.9rem,2.2vh,1.25rem)/1.4 var(--en2);letter-spacing:.2em;border-block:1px solid var(--ink);padding:3px 0}
+.cover-names{font:italic 400 min(7.4vw,3.8vh,2.8rem)/1.3 var(--en);margin-top:1.2vh;white-space:nowrap}
+.cover-meta{font:400 clamp(.8rem,2vh,1.1rem)/1.5 var(--en2);letter-spacing:.14em}
+.cover-to{font-family:var(--serif);width:fit-content;margin:0 auto 6px;padding:0 14px;background:rgba(250,248,245,.88)}
+.cover-open{background:var(--ink);color:var(--paper);border:0;padding:11px 34px;font-family:var(--serif);letter-spacing:.18em}
+.cover-hint{font-size:.76rem;color:var(--ink);margin-top:4px}
+/* 橫向螢幕：左文右圖 */
+@media (min-aspect-ratio:1/1){
+  .cover-img{left:auto;right:6vw;transform:none;
+    -webkit-mask-image:linear-gradient(transparent,#000 22%),linear-gradient(90deg,transparent,#000 18%,#000 88%,transparent);
+    mask-image:linear-gradient(transparent,#000 22%),linear-gradient(90deg,transparent,#000 18%,#000 88%,transparent)}
+  #cover::after{display:none}
+  .cover-inner{width:50%;justify-content:center;gap:5vh}
+  .masthead{font-size:min(13vw,24vh);margin-top:0}
+  .cover-names{font-size:min(3.6vw,5.5vh);margin-top:3vh}
 }
-h1, h2, h3, p { margin: 0; }
-a { color: inherit; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.skip{position:absolute;z-index:3;top:max(10px,env(safe-area-inset-top));right:12px;background:rgba(250,248,245,.8);border:1px solid var(--line);padding:2px 14px;font-size:.78rem}
 
-.wrap {
-  width: 100%;
-  max-width: 44rem;
-  margin-inline: auto;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-}
+/* ---------- 版面骨架 ---------- */
+section{padding:84px var(--gutter);max-width:960px;margin:0 auto}
+section+section{border-top:1px solid var(--line)}
+.head{display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:end;margin-bottom:44px}
+.head .no{grid-row:span 2;font:italic 400 3.4rem/.9 var(--en2);color:var(--gold-deep);border-right:1px solid var(--line);padding-right:18px}
+.head h2{font:400 clamp(1.7rem,7vw,2.7rem)/1.15 var(--en)}
+.head p{font-family:var(--serif);color:var(--muted);letter-spacing:.2em;font-size:.88rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 22px;border:1px solid var(--ink);background:transparent;color:var(--ink);text-decoration:none;font-family:var(--serif);letter-spacing:.08em}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn-row .btn{flex:1 1 220px}
 
-.eyebrow {
-  font-family: var(--latin);
-  font-style: italic;
-  font-weight: 500;
-  font-size: 1.05rem;
-  letter-spacing: 0.08em;
-}
+/* ---------- 主視覺與倒數 ---------- */
+.hero{text-align:center;padding-top:28px}
+.issue{display:flex;justify-content:space-between;border-bottom:1px solid var(--ink);padding-bottom:6px;font:400 1.05rem var(--en2);letter-spacing:.1em}
+.hero h1{font:400 clamp(2.7rem,13vw,5rem)/1.05 var(--en);margin:28px 0 10px}
+.hero h1 span{display:block}
+.hero h1 .amp{font:italic 400 .52em/1.3 var(--en2);color:var(--gold-deep)}
+.zh-names{font-family:var(--serif);letter-spacing:.35em;padding-left:.35em}
+/* 滿版照片向上疊入姓名下方的留白；multiply 與上下淡出讓照片融入米白紙張 */
+.hero-art{display:block;width:calc(100% + var(--gutter) * 2);max-width:none;height:auto;margin:-24px calc(var(--gutter) * -1) 8px;mix-blend-mode:multiply;
+  -webkit-mask-image:linear-gradient(transparent,#000 18%,#000 93%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 93%,transparent)}
+.date-line{font:400 1.45rem var(--en2);letter-spacing:.14em}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--ink);margin:30px auto 0;max-width:560px;padding:16px 0}
+.countdown div+div{border-left:1px solid var(--line)}
+.countdown b{display:block;font:400 clamp(1.9rem,9vw,3rem)/1.2 var(--en);font-variant-numeric:lining-nums tabular-nums}
+.countdown small{font-family:var(--serif);color:var(--muted)}
 
-/* 花磚：一排剛好一塊磚高 */
-.tile-strip {
-  height: 56px;
-  background-color: var(--tile-bg);
-  background-image: var(--tile);
-  background-size: 56px 56px;
-  background-position: center top;
-}
+/* ---------- 主婚人 ---------- */
+.hosts{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--ink);text-align:center;font-family:var(--serif)}
+.hosts>div{padding:28px 6px}
+.hosts>div+div{border-left:1px solid var(--line)}
+.hosts h3{font-size:.85rem;color:var(--gold-deep);letter-spacing:.25em;margin-bottom:16px}
+.hosts p{font-size:1.02rem;line-height:2.2}
+.hosts p small{white-space:nowrap}
+.hosts p small{font-size:.78rem;color:var(--muted);margin-left:.35em}
+.hosts .child{margin-top:18px;font-size:.85rem;color:var(--muted)}
+.hosts .child strong{display:block;color:var(--ink);font-weight:600;font-size:1.35rem;letter-spacing:.2em}
+.invite{text-align:center;font:500 1.12rem/2.5 var(--serif);letter-spacing:.1em;margin-top:40px}
 
-/* ---------- 封面 ---------- */
-.hero {
-  background-color: var(--tile-bg);
-  background-image: var(--tile);
-  background-size: 56px 56px;
-  background-position: center top;
-  padding-top: 2.5rem;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-}
-.arch {
-  position: relative;
-  width: 100%;
-  max-width: 32rem;
-  margin-inline: auto;
-  padding: 5rem 1.5rem 3.5rem;
-  background: var(--arch);
-  border-radius: 16rem 16rem 0 0;
-  box-shadow: 0 0 0 5px rgba(253, 245, 232, 0.4);
-  display: grid;
-  justify-items: center;
-  gap: 1.5rem;
-  text-align: center;
-}
-.arch::before {
-  content: "";
-  position: absolute;
-  inset: 14px 14px 0;
-  border: 1.5px solid var(--accent);
-  border-bottom: 0;
-  border-radius: 15rem 15rem 0 0;
-  pointer-events: none;
-}
-.arch > * { position: relative; min-width: 0; }
-.arch .eyebrow { color: var(--gold); }
-.names {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: flex-start;
-  gap: clamp(1rem, 5vw, 2rem);
-}
-.name {
-  writing-mode: vertical-rl;
-  font-family: var(--serif);
-  font-weight: 900;
-  font-size: clamp(2rem, 9vw, 3.1rem);
-  line-height: 1.15;
-  letter-spacing: 0.18em;
-  color: var(--head);
-}
-.name small {
-  font-family: var(--sans);
-  font-weight: 400;
-  font-size: 0.85rem;
-  letter-spacing: 0.4em;
-  color: var(--muted);
-  margin-block-end: 0.9rem;
-  margin-inline-start: 0.5rem;
-}
-.seal {
-  display: grid;
-  place-items: center;
-  width: clamp(2.4rem, 8vw, 3.1rem);
-  aspect-ratio: 1;
-  margin-top: 1.6rem;
-  background: #B5413C;
-  color: #FDF5E8;
-  font-family: var(--serif);
-  font-weight: 900;
-  font-size: clamp(1.4rem, 5.2vw, 1.9rem);
-  line-height: 1;
-  border-radius: 8px;
-  box-shadow: 0 2px 6px rgba(120, 30, 30, 0.25);
-}
-.en-names {
-  font-family: var(--latin);
-  font-style: italic;
-  font-weight: 500;
-  font-size: clamp(1.15rem, 4.5vw, 1.4rem);
-  letter-spacing: 0.14em;
-  color: var(--gold);
-}
-.hero-date {
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: clamp(1.5rem, 6vw, 2.1rem);
-  letter-spacing: 0.12em;
-  font-variant-numeric: tabular-nums;
-  color: var(--accent);
-}
-.hero-date span {
-  display: block;
-  margin-top: 0.1rem;
-  font-family: var(--sans);
-  font-weight: 400;
-  font-size: 0.85rem;
-  letter-spacing: 0.3em;
-  color: var(--muted);
-}
-.hero-lead { max-width: 20rem; color: var(--muted); }
-.scroll-cue {
-  padding-bottom: 0.2rem;
-  border-bottom: 1px solid var(--accent);
-  color: var(--accent);
-  text-decoration: none;
-  font-size: 0.95rem;
-  letter-spacing: 0.15em;
-}
+/* ---------- 故事 ---------- */
+.lead{font:500 clamp(1.15rem,4.8vw,1.5rem)/2.1 var(--serif);text-align:center;padding:30px 0;border-block:1px solid var(--line);margin-bottom:44px;text-wrap:pretty}
+.story{list-style:none;padding:0;margin:0 auto;max-width:620px;font-family:var(--serif);font-weight:400}
+.story li{display:grid;grid-template-columns:66px 1fr;column-gap:20px}
+.story time{text-align:right;color:var(--gold-deep);font:italic 400 1.1rem/1.5 var(--en2)}
+.story time b{display:block;font:400 1.55rem/1.2 var(--en)}
+.story div{border-left:1px solid var(--line);padding:0 0 40px 22px;position:relative}
+.story div::before{content:"";position:absolute;left:-5px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:1px solid var(--gold-deep)}
+.story li:last-child div{padding-bottom:0}
+.story h3{font-size:1.12rem;margin-bottom:8px}
 
-/* ---------- 一般區塊 ---------- */
-section { padding-block: 4.5rem; }
-.sec-head { display: grid; gap: 0.6rem; margin-bottom: 2.5rem; }
-.sec-head h2 {
-  font-family: var(--serif);
-  font-weight: 900;
-  font-size: clamp(1.8rem, 6vw, 2.5rem);
-  line-height: 1.3;
-  letter-spacing: 0.08em;
-  text-wrap: balance;
-  color: var(--head);
-}
-.sec-head .eyebrow { color: var(--gold); }
-.intro { max-width: 34rem; color: var(--muted); margin-bottom: 2.5rem; }
+/* ---------- 藝廊：展牆與裱框 ---------- */
+#gallery{background:#F0ECE5;max-width:none}
+#gallery>*{max-width:864px;margin-inline:auto}
+.set{display:grid;gap:22px}
+.set+.set{margin-top:48px;padding-top:48px;position:relative}
+.set+.set::before{content:"";position:absolute;top:0;left:50%;width:56px;margin-left:-28px;border-top:1px solid var(--gold-deep)}
+.art{display:block;width:100%;border:1px solid var(--line);padding:9px;background:#fff;box-shadow:0 10px 24px -14px rgba(60,48,30,.35)}
+.art img{width:100%;height:auto}
+.art.empty{max-width:600px;margin-inline:auto}
+.art.empty span{display:grid;place-items:center;aspect-ratio:3/2;border:1px solid var(--line);font-family:var(--serif);letter-spacing:.2em;color:var(--muted)}
+.stack .art:nth-child(2){width:88%;justify-self:end}
+.stack .art:nth-child(3){width:88%}
+.pillar .art:nth-child(1){width:90%;justify-self:center}
+.duo .art{width:93%}
+.duo .art:nth-child(2){justify-self:end}
+.set.duo:nth-child(even) .art:nth-child(1){justify-self:end}
+.set.duo:nth-child(even) .art:nth-child(2){justify-self:start}
+.gallery-end{margin-top:48px;text-align:center;font-family:var(--serif);letter-spacing:.2em;color:var(--muted)}
+.lightbox p{margin:8px 0 0;font:400 1rem var(--en2);letter-spacing:.2em}
+dialog.lightbox{border:0;padding:0;width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;background:rgba(20,20,20,.96);color:var(--paper)}
+dialog.lightbox[open]{display:grid;grid-template-rows:1fr auto auto;place-items:center}
+.lightbox img{max-width:94vw;max-height:80dvh;object-fit:contain}
+.lightbox nav{display:flex;gap:10px;padding:16px}
+.lightbox nav button{background:none;border:1px solid #777;color:var(--paper);min-height:44px;padding:0 20px}
 
-/* 故事時間軸：年月本身就是順序 */
-.timeline { list-style: none; margin: 0; padding: 0; }
-.timeline li {
-  display: grid;
-  grid-template-columns: 5.5rem minmax(0, 1fr);
-  gap: 1rem 1.5rem;
-  padding-block: 1.75rem;
-  border-top: 1px solid var(--line);
-}
-.timeline li:last-child { border-bottom: 1px solid var(--line); }
-.tl-year {
-  font-family: var(--latin);
-  font-style: italic;
-  font-weight: 500;
-  font-size: 2.2rem;
-  line-height: 1.1;
-  color: var(--gold);
-  font-variant-numeric: tabular-nums;
-}
-.tl-year span {
-  display: block;
-  margin-top: 0.3rem;
-  font-family: var(--sans);
-  font-style: normal;
-  font-size: 0.9rem;
-  letter-spacing: 0.15em;
-  color: var(--muted);
-}
-.tl-body { display: grid; gap: 0.5rem; min-width: 0; }
-.tl-body h3 {
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: 1.25rem;
-  letter-spacing: 0.05em;
-}
-.tl-body p { color: var(--muted); max-width: 32rem; }
+/* ---------- 當日流程 ---------- */
+.timeline{list-style:none;padding:0;margin:0;border-top:1px solid var(--ink)}
+.timeline li{display:grid;grid-template-columns:90px 1fr;gap:14px;padding:22px 0;border-bottom:1px solid var(--line)}
+.timeline time{font:400 1.7rem/1.4 var(--en2)}
+.timeline strong{font:600 1.08rem var(--serif);display:block}
+.timeline p{color:var(--muted);font-size:.9rem}
+.dress{text-align:center;margin-top:52px}
+.dress h3{font:italic 400 1.8rem var(--en)}
+.swatches{display:flex;justify-content:center;gap:16px;list-style:none;padding:0;margin:22px 0 12px}
+.swatches li{font-family:var(--serif);font-size:.75rem}
+.swatches i{display:block;width:48px;height:48px;border-radius:50%;margin-bottom:6px;border:1px solid rgba(0,0,0,.08)}
 
-/* 婚禮資訊 */
-.info { background: var(--surface); }
-.when { display: grid; gap: 0.4rem; margin-bottom: 2.5rem; }
-.when .big {
-  font-family: var(--serif);
-  font-weight: 900;
-  font-size: clamp(2rem, 8.5vw, 3.4rem);
-  letter-spacing: 0.06em;
-  line-height: 1.25;
-  font-variant-numeric: tabular-nums;
-}
-.countdown { color: var(--muted); }
-.countdown b {
-  font-family: var(--latin);
-  font-style: italic;
-  font-weight: 500;
-  font-size: 1.8rem;
-  color: var(--accent);
-  padding-inline: 0.2rem;
-}
-.schedule { list-style: none; margin: 0 0 2.5rem; padding: 0; }
-.schedule li {
-  display: grid;
-  grid-template-columns: 5.5rem minmax(0, 1fr);
-  gap: 1.5rem;
-  padding-block: 0.9rem;
-  border-top: 1px solid var(--line);
-}
-.schedule li:last-child { border-bottom: 1px solid var(--line); }
-.schedule time {
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.05em;
-}
-.venue { display: grid; gap: 0.5rem; margin-bottom: 1.5rem; }
-.venue h3 {
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: 1.4rem;
-  letter-spacing: 0.05em;
-}
-.venue p { color: var(--muted); }
-.btn {
-  display: inline-block;
-  padding: 0.7rem 1.5rem;
-  background: var(--accent);
-  color: var(--accent-ink);
-  text-decoration: none;
-  font-family: var(--sans);
-  font-size: 1rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  border-radius: 3px;
-  border: 1px solid var(--accent);
-  cursor: pointer;
-}
-.btn.ghost { background: transparent; color: var(--accent); }
-.btn:hover { filter: brightness(1.08); }
+/* ---------- 座位表 ---------- */
+.seat-search label{display:block;font-family:var(--serif);margin-bottom:6px}
+input[type=text],input[type=tel],textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:10px 2px;font-size:16px}
+textarea{border:1px solid var(--line);padding:12px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--gold-deep);box-shadow:0 1px 0 var(--gold-deep)}
+.seat-msg{min-height:2em;font-family:var(--serif);color:var(--gold-deep);margin:8px 0}
+.hall{border:1px solid var(--ink);outline:1px solid var(--line);outline-offset:5px;padding:14px 10px 12px;max-width:600px;margin:0 auto}
+.stage{background:var(--ink);color:var(--paper);text-align:center;font:400 1.05rem var(--en2);letter-spacing:.18em;padding:9px;margin:0 12%}
+.main-zone{display:flex;justify-content:center;margin:16px 0}
+.floor{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:6px}
+.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 4px;align-content:start;justify-items:center}
+.side h3{grid-column:1/-1;font:500 .8rem var(--serif);color:var(--muted)}
+.aisle{background:linear-gradient(90deg,transparent,rgba(183,161,166,.3),transparent);border-inline:1px dashed var(--mauve);writing-mode:vertical-rl;text-align:center;font:400 .95rem var(--en2);letter-spacing:.3em;color:var(--muted)}
+.table{width:min(100%,76px);aspect-ratio:1;border-radius:50%;border:1px solid var(--ink);background:var(--paper);box-shadow:0 0 0 4px var(--paper),0 0 0 5px var(--line);padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.table b{font:400 1.35rem var(--en)}
+.table span{font:400 .62rem var(--serif);text-align:center;text-wrap:balance}
+.main-zone .table{width:96px;border-color:var(--gold-deep);box-shadow:0 0 0 4px var(--paper),0 0 0 6px var(--gold)}
+.table[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.table.hit{background:#F0E4C9;color:var(--ink);animation:ping 1.1s ease-in-out infinite}
+@keyframes ping{0%,100%{box-shadow:0 0 0 3px var(--gold),0 0 8px 3px rgba(169,143,98,.4);transform:translateY(0)}50%{box-shadow:0 0 0 3px var(--gold),0 0 22px 10px rgba(169,143,98,.7);transform:translateY(-6px)}}
+.entrance{text-align:center;font:400 .95rem var(--en2);letter-spacing:.2em;color:var(--muted);margin-top:18px}
+.table-detail{border-block:1px solid var(--ink);margin-top:28px;padding:18px 0}
+.table-detail h3{font-family:var(--serif)}
+.table-detail ul{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:2px 12px}
+.table-detail li.me{background:#F0E4C9}
+.note{font-size:.8rem;color:var(--muted);margin-top:14px}
+.notice{border-block:1px solid var(--ink);text-align:center;padding:44px 10px;font-family:var(--serif)}
+.notice h3{font-size:1.3rem;margin-bottom:8px}
 
-/* 主婚人 */
-.hosts-intro { max-width: 30rem; color: var(--muted); margin-bottom: 2.5rem; }
-.hosts {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2rem 3rem;
-}
-.host-side {
-  display: grid;
-  gap: 0.75rem;
-  align-content: start;
-  padding-top: 1.25rem;
-  border-top: 2px solid var(--accent);
-}
-.host-side h3 {
-  font-family: var(--latin);
-  font-style: italic;
-  font-weight: 500;
-  font-size: 1.05rem;
-  letter-spacing: 0.08em;
-  color: var(--gold);
-}
-.host-side h3 span {
-  font-family: var(--sans);
-  font-style: normal;
-  font-size: 0.95rem;
-  letter-spacing: 0.3em;
-  color: var(--muted);
-  margin-left: 0.5rem;
-}
-.host-side ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25rem; }
-.host-side li {
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: clamp(1.3rem, 5vw, 1.7rem);
-  letter-spacing: 0.15em;
-}
-#story { border-top: 1px solid var(--line); }
+/* ---------- 場地 ---------- */
+.venue-name{font:500 clamp(1.6rem,7vw,2.4rem)/1.5 var(--serif)}
+.directions{margin:28px 0 0;border-top:1px solid var(--ink)}
+.directions dt{font-family:var(--serif);font-weight:600;padding-top:16px}
+.directions dd{margin:0;padding-bottom:16px;border-bottom:1px solid var(--line)}
 
-/* 注意事項 */
-.notes { margin: 0; padding: 0; }
-.note {
-  display: grid;
-  grid-template-columns: 6.5rem minmax(0, 1fr);
-  gap: 0.5rem 1.5rem;
-  padding-block: 1.5rem;
-  border-top: 1px solid var(--line);
-}
-.note:last-child { border-bottom: 1px solid var(--line); }
-.note dt {
-  font-family: var(--serif);
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  color: var(--accent);
-}
-.note dd { margin: 0; color: var(--muted); min-width: 0; }
+/* ---------- RSVP ---------- */
+#rsvpForm,.done{max-width:540px;margin:0 auto}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.field{margin-bottom:34px}
+.field>label,legend{display:block;font:500 1rem var(--serif);margin-bottom:10px;padding:0}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.choice span{display:flex;align-items:center;justify-content:center;min-height:54px;border:1px solid var(--line);font-family:var(--serif);text-align:center}
+.choice input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.choice input:focus-visible+span{outline:2px solid var(--gold-deep);outline-offset:3px}
+.step-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.step-row>span{font-family:var(--serif)}
+.stepper{display:flex;align-items:center}
+.stepper button{width:44px;height:44px;border:1px solid var(--ink);background:none;border-radius:50%;font-size:1.2rem;line-height:1}
+.stepper button:disabled{opacity:.28;cursor:default}
+.stepper output{width:50px;text-align:center;font:400 1.5rem var(--en)}
+#paperFields{margin-top:20px;display:grid;gap:16px}
+#paperFields label{font-size:.88rem;color:var(--muted);display:block}
+.error{color:#9B2C2C;margin-bottom:12px}
+.submit{width:100%}
+.done{text-align:center;border-block:1px solid var(--ink);padding:38px 0}
+.done h3{font:600 1.5rem var(--serif);margin-bottom:6px}
+.done dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;text-align:left;margin:26px 0;border-top:1px solid var(--line);padding-top:20px}
+.done dt{color:var(--muted)}
+.done dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
+.demo{background:#F0E4C9;padding:8px 12px;margin-top:14px;font-size:.88rem}
 
-/* 回覆 */
-.rsvp { background: var(--surface); }
-.rsvp-box { display: grid; gap: 1.25rem; justify-items: start; }
-.rsvp-box p { max-width: 30rem; color: var(--muted); }
-.contact { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
-.contact code {
-  font-family: var(--sans);
-  font-weight: 500;
-  font-size: 1.05rem;
-  letter-spacing: 0.05em;
-  user-select: all;
-}
-.copy-state { font-size: 0.9rem; color: var(--muted); }
+footer{text-align:center;padding:60px var(--gutter) 70px;border-top:1px solid var(--ink)}
+footer p:first-child{font:italic 400 2.2rem var(--en)}
+footer p+p{font:400 1.1rem var(--en2);letter-spacing:.14em}
 
-/* 頁尾 */
-.foot {
-  background: var(--band-bg);
-  color: var(--band-fg);
-  padding-block: 3.5rem;
+@media (min-width:720px){
+  :root{--gutter:48px}
+  section{padding-block:120px}
+  .set{gap:28px;align-items:start}
+  .art{padding:14px}
+  .duo .art{width:76%}
+  .stack{grid-template-columns:1fr 1fr}
+  .stack .art:nth-child(1){grid-column:1/-1}
+  .stack .art:nth-child(2),.stack .art:nth-child(3){width:100%}
+  .pillar{grid-template-columns:.889fr 1fr}
+  .pillar .art:nth-child(1){width:100%;grid-row:span 2;align-self:stretch;position:relative}
+  .pillar .art:nth-child(1) img{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);object-fit:cover;object-position:center bottom}
+  .hosts>div{padding:44px 20px}
 }
-.foot .wrap { display: grid; gap: 0.75rem; }
-.foot .big {
-  font-family: var(--serif);
-  font-weight: 900;
-  font-size: clamp(1.5rem, 5vw, 2rem);
-  letter-spacing: 0.1em;
+@media (min-width:600px){
+  .hero-art{width:min(100%,520px);margin:-30px auto 8px;
+    -webkit-mask-image:linear-gradient(transparent,#000 18%,#000 93%,transparent),linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(transparent,#000 18%,#000 93%,transparent),linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
 }
-.foot .en-names { color: var(--band-muted); }
-.foot p:last-child { color: var(--band-muted); font-size: 0.9rem; letter-spacing: 0.1em; }
-
-@media (min-width: 720px) {
-  section { padding-block: 6rem; }
-  .hero { padding-top: 3.5rem; }
+@media (min-width:900px){
+  .hero{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto auto auto 1fr;column-gap:40px;padding-block:28px 72px}
+  .hero>*{grid-column:1}
+  .hero .issue{grid-column:1/-1;grid-row:1}
+  .hero h1{grid-row:2;align-self:end;margin:32px 0 12px}
+  .hero .zh-names{grid-row:3}
+  .hero .date-line{grid-row:4;margin-top:36px}
+  .hero .countdown{grid-row:5;width:100%}
+  .hero .hero-art{grid-column:2;grid-row:2/-1;width:100%;margin:0;align-self:center}
 }
-@media (max-width: 480px) {
-  .timeline li, .schedule li { grid-template-columns: 4.6rem minmax(0, 1fr); gap: 0.75rem 1rem; }
-  .note { grid-template-columns: minmax(0, 1fr); }
-  .tl-year { font-size: 1.8rem; }
-  .arch { padding-inline: 1rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  #cover{transition:opacity .2s}
+  #cover.open{transform:none}
+  .table.hit{animation:none;box-shadow:0 0 0 5px var(--gold)}
 }
 </style>
+<noscript><style>#cover{display:none}</style></noscript>
 </head>
-<body>
+<body class="locked">
 
-<header class="hero">
-  <div class="arch">
-    <p class="eyebrow">Wedding Invitation</p>
-    <div class="names" role="img" aria-label="新郎蘇柏元，新娘劉育瑄">
-      <span class="name"><small>新郎</small>蘇柏元</span>
-      <span class="seal" aria-hidden="true">囍</span>
-      <span class="name"><small>新娘</small>劉育瑄</span>
+<!-- ================= 開屏雜誌封面 ================= -->
+<div id="cover" role="dialog" aria-label="喜帖封面">
+  <!-- 📷 封面底圖：images/cover.jpg（原 12.jpg）。換照片時用同檔名覆蓋即可 -->
+  <img class="cover-img" id="coverImg" alt="蘇柏元與劉育瑄的婚紗照" src="images/cover.jpg">
+  <button type="button" class="skip" id="skipBtn">跳過</button>
+  <div class="cover-inner">
+    <header>
+      <div class="masthead">VOWS</div>
+      <p class="cover-sub">THE WEDDING ISSUE</p>
+      <p class="cover-names">Bor-Yuan &amp; Yu-Hsuan</p>
+      <p class="cover-meta">FOREVER EDITION<br>24 July 2027</p>
+    </header>
+    <div class="cover-foot">
+      <p class="cover-to" id="coverTo" hidden></p>
+      <button type="button" class="cover-open" id="openBtn">翻開喜帖</button>
+      <p class="cover-hint">輕觸或向上滑動</p>
     </div>
-    <p class="en-names">Bor Yuan &amp; Yu Hsuan</p>
-    <h1 class="hero-date">2027.07.24<span>SATURDAY</span></h1>
-    <p class="hero-lead">我們要結婚了。誠摯邀請你，來見證我們成為一家人的這一天。</p>
-    <a class="scroll-cue" href="#hosts">往下滑，開啟喜帖</a>
   </div>
-</header>
+</div>
 
 <main>
-  <section id="hosts">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">With Our Families</p>
-        <h2>主婚人</h2>
+<!-- ================= Hero & Countdown ================= -->
+<section class="hero" id="top">
+  <div class="issue"><span>Issue No.01</span><span>July 2027</span></div>
+  <h1><span>Bor-Yuan</span><span class="amp">and</span><span>Yu-Hsuan</span></h1>
+  <p class="zh-names">蘇柏元・劉育瑄</p>
+  <!-- 📷 刊頭主視覺：images/hero.jpg（原 6.jpg）。換照片時用同檔名覆蓋即可 -->
+  <img class="hero-art" alt="蘇柏元與劉育瑄牽手合影" width="1200" height="1800" src="images/hero.jpg">
+  <p class="date-line">Saturday, 24 July 2027</p>
+  <div class="countdown" id="countdown" aria-label="距離婚禮倒數">
+    <div><b id="cdD">0</b><small>天</small></div>
+    <div><b id="cdH">00</b><small>時</small></div>
+    <div><b id="cdM">00</b><small>分</small></div>
+    <div><b id="cdS">00</b><small>秒</small></div>
+  </div>
+</section>
+
+<!-- ================= No.01 The Hosts ================= -->
+<section id="hosts">
+  <div class="head"><span class="no">01</span><h2>The Hosts</h2><p>誠摯邀請</p></div>
+  <div class="hosts">
+    <!-- 男方（左） -->
+    <div>
+      <h3>男方主婚人</h3>
+      <!-- ✏️ 新郎父母姓名可在此微調 -->
+      <p>蘇育平<small>先生</small></p>
+      <p>劉冠妏<small>女士</small></p>
+      <div class="child">新郎<strong>柏元</strong></div>
+    </div>
+    <!-- 女方（右） -->
+    <div>
+      <h3>女方主婚人</h3>
+      <!-- ✏️ 新娘父母姓名可在此微調 -->
+      <p>劉秉洋<small>先生</small></p>
+      <p>陳孟麗<small>女士</small></p>
+      <div class="child">新娘<strong>育瑄</strong></div>
+    </div>
+  </div>
+  <p class="invite">謹詹於 2027 年 7 月 24 日<br>（星期六）<br>敬備喜筵　恭請闔第光臨</p>
+</section>
+
+<!-- ================= No.02 Our Story ================= -->
+<section id="story">
+  <div class="head"><span class="no">02</span><h2>Our Story</h2><p>我們的故事開端</p></div>
+  <p class="lead">他在美國，她在台灣，從沒見過面，卻有說不完的話。這幾年的片段，想在婚禮前先跟你分享。</p>
+  <ol class="story">
+    <li>
+      <time datetime="2024-03"><b>2024</b>3 月</time>
+      <div><h3>邱比特朋友牽起的線</h3><p>他在美國，我在台灣，從沒見過面的我們卻很聊得來。可能是興趣相似，也可能是我們都有愛冒險的精神。</p></div>
+    </li>
+    <li>
+      <time datetime="2024-08"><b>2024</b>8 月</time>
+      <div><h3>為彼此勇敢一次</h3><p>文字的對話讓我們越來越熟悉。我們開始想，或許可以為彼此勇敢一次。</p></div>
+    </li>
+    <li>
+      <time datetime="2025-04"><b>2025</b>4 月</time>
+      <div><h3>第一次見面</h3><p>他回到台灣，我們終於見面了。像是青梅竹馬一般，依舊話不落地。</p></div>
+    </li>
+    <li>
+      <time datetime="2025-10"><b>2025</b>10 月</time>
+      <div><h3>極光下的那句話</h3><p>這次換我鼓起勇氣，獨自飛到美國見他。這是我們第二次見面，在一個極光下的夜晚，他問我要不要一起過下半輩子。</p></div>
+    </li>
+  </ol>
+</section>
+
+<!-- ================= No.03 Gallery & Film ================= -->
+<section id="gallery">
+  <div class="head"><span class="no">03</span><h2>The Gallery</h2><p>婚紗搶先看</p></div>
+  <div id="galleryWall"></div>
+  <p class="gallery-end" id="galleryEnd">完整影像，婚禮當天揭曉</p>
+</section>
+
+<dialog class="lightbox" id="lightbox" aria-label="照片放大瀏覽">
+  <img id="lbImg" alt="">
+  <p id="lbCount"></p>
+  <nav>
+    <button type="button" id="lbPrev">上一張</button>
+    <button type="button" id="lbClose">關閉</button>
+    <button type="button" id="lbNext">下一張</button>
+  </nav>
+</dialog>
+
+<!-- ================= No.04 The Day ================= -->
+<section id="day">
+  <div class="head"><span class="no">04</span><h2>The Day</h2><p>流程與穿搭指南</p></div>
+  <!-- ⚠️ 時間為暫定；修改時請同步更新最上方 SITE.start / SITE.end -->
+  <ol class="timeline">
+    <li><time>17:30</time><div><strong>迎賓</strong><p>歡迎入場，與新人合影留念</p></div></li>
+    <li><time>18:00</time><div><strong>證婚</strong><p>邀請您一同見證誓言，敬請準時入座</p></div></li>
+    <li><time>18:30</time><div><strong>宴客</strong><p>喜筵開席，舉杯同歡</p></div></li>
+  </ol>
+  <div class="dress">
+    <h3>Dress Code</h3>
+    <p>歡迎以柔和的莫蘭迪色系赴宴，舒適自在最重要</p>
+    <ul class="swatches">
+      <li><i style="background:#D6C3A1"></i>香檳</li>
+      <li><i style="background:#9AA89A"></i>鼠尾草</li>
+      <li><i style="background:#9FADB8"></i>霧藍</li>
+      <li><i style="background:#B7A1A6"></i>藕紫</li>
+      <li><i style="background:#8C7B6B"></i>可可</li>
+    </ul>
+  </div>
+  <div class="btn-row">
+    <a class="btn solid" id="gcalBtn" target="_blank" rel="noopener">加入 Google 日曆</a>
+    <button type="button" class="btn" id="icsBtn">下載 Apple 日曆 (.ics)</button>
+  </div>
+</section>
+
+<!-- ================= No.05 Seating Chart ================= -->
+<section id="seating">
+  <div class="head"><span class="no">05</span><h2>Seating Chart</h2><p>宴客座位表</p></div>
+  <div class="notice" id="seatSoon" hidden>
+    <h3>座位表將於婚禮前一週公布</h3>
+    <p>屆時回到本頁，輸入姓名即可找到您的桌次。</p>
+  </div>
+  <div id="seatMap" hidden>
+    <div class="seat-search">
+      <label for="seatQuery">輸入姓名，快速找桌次</label>
+      <input type="text" id="seatQuery" placeholder="例如：王大明" autocomplete="off">
+      <p class="seat-msg" id="seatMsg" aria-live="polite"></p>
+    </div>
+    <div class="hall" aria-label="芳庭路壹號莊園 B廳座位示意圖">
+      <div class="stage">STAGE 主舞台</div>
+      <div class="main-zone" id="zoneMain"></div>
+      <div class="floor">
+        <div class="side" id="zoneLeft"><h3>男方親友區</h3></div>
+        <div class="aisle">AISLE 紅毯</div>
+        <div class="side" id="zoneRight"><h3>女方親友區</h3></div>
       </div>
-      <p class="hosts-intro">謹代表兩家人，誠摯邀請您蒞臨，一起見證這一天。</p>
-      <div class="hosts">
-        <div class="host-side">
-          <h3>Groom<span>男方</span></h3>
-          <ul>
-            <li>蘇育平</li>
-            <li>劉冠妏</li>
-          </ul>
-        </div>
-        <div class="host-side">
-          <h3>Bride<span>女方</span></h3>
-          <ul>
-            <li>劉秉洋</li>
-            <li>陳孟麗</li>
-          </ul>
-        </div>
+      <div class="entrance">ENTRANCE 入口</div>
+    </div>
+    <div class="table-detail" id="tableDetail" aria-live="polite"><p>點選任一圓桌，查看桌名與賓客名單。</p></div>
+    <p class="note">本圖為示意配置，實際位置請以現場指引為準。</p>
+  </div>
+</section>
+
+<!-- ================= No.06 The Venue ================= -->
+<section id="venue">
+  <div class="head"><span class="no">06</span><h2>The Venue</h2><p>場地與交通</p></div>
+  <p class="venue-name">芳庭路壹號莊園<br>B廳</p>
+  <p>406 台中市北屯區民政里芳庭路1號</p>
+  <dl class="directions">
+    <dt>自行開車｜國道一號</dt>
+    <dd>下大雅交流道，走環中路接台74線（往潭子方向），於太原出口下，沿太原路三段、北坑巷、芳庭路抵達。</dd>
+    <dt>自行開車｜國道三號</dt>
+    <dd>下霧峰交流道接台74線，於太原出口下，沿太原路三段、北坑巷、芳庭路抵達。</dd>
+    <dt>大眾運輸</dt>
+    <dd>搭台鐵至太原車站，轉乘計程車約 20 分鐘。</dd>
+    <dt>停車</dt>
+    <!-- ⚠️ 停車方式請向場地確認後更新 -->
+    <dd>請依莊園現場人員指引停放。山區道路較窄，建議提早出發。</dd>
+  </dl>
+  <div class="btn-row">
+    <a class="btn solid" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E8%8A%B3%E5%BA%AD%E8%B7%AF%E5%A3%B9%E8%99%9F%E8%8E%8A%E5%9C%92%20%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%8C%97%E5%B1%AF%E5%8D%80%E8%8A%B3%E5%BA%AD%E8%B7%AF1%E8%99%9F">開啟 Google Maps 導航</a>
+  </div>
+</section>
+
+<!-- ================= No.07 RSVP ================= -->
+<section id="rsvp">
+  <div class="head"><span class="no">07</span><h2>R.S.V.P.</h2><p>敬請回覆</p></div>
+
+  <div class="notice" id="rsvpClosed" hidden>
+    <h3>回覆已截止</h3>
+    <p>謝謝您的心意。若需更動出席資訊，請直接聯繫新人。</p>
+  </div>
+
+  <form id="rsvpForm" novalidate>
+    <div class="field">
+      <label for="fName">您的姓名</label>
+      <input type="text" id="fName" name="name" autocomplete="name" required>
+    </div>
+    <fieldset class="field">
+      <legend>是否出席</legend>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="attend" value="我會出席"><span>我會出席</span></label>
+        <label class="choice"><input type="radio" name="attend" value="無法出席"><span>無法出席</span></label>
+      </div>
+    </fieldset>
+    <div id="attendFields">
+      <div class="field">
+        <div class="step-row" data-key="partySize"><span>出席人數（含本人）</span><div class="stepper"><button type="button" data-d="-1" aria-label="減少出席人數">−</button><output>1</output><button type="button" data-d="1" aria-label="增加出席人數">＋</button></div></div>
+        <div class="step-row" data-key="vegetarian"><span>素食人數</span><div class="stepper"><button type="button" data-d="-1" aria-label="減少素食人數">−</button><output>0</output><button type="button" data-d="1" aria-label="增加素食人數">＋</button></div></div>
+        <div class="step-row" data-key="childSeats"><span>兒童座椅數量</span><div class="stepper"><button type="button" data-d="-1" aria-label="減少兒童座椅">−</button><output>0</output><button type="button" data-d="1" aria-label="增加兒童座椅">＋</button></div></div>
+      </div>
+      <div class="field">
+        <label for="fComp">一起出席的親友稱呼（選填）</label>
+        <input type="text" id="fComp" name="companions" placeholder="例如：太太小芳、兒子安安">
       </div>
     </div>
-  </section>
-
-  <section id="story">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Our Story</p>
-        <h2>我們的故事開端</h2>
+    <fieldset class="field">
+      <legend>您是哪一方的親友</legend>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="side" value="男方親友"><span>男方親友</span></label>
+        <label class="choice"><input type="radio" name="side" value="女方親友"><span>女方親友</span></label>
+        <label class="choice"><input type="radio" name="side" value="共同朋友"><span>共同朋友</span></label>
       </div>
-      <p class="intro">他在美國，她在台灣，從沒見過面，卻有說不完的話。這幾年的片段，想在婚禮前先跟你分享。</p>
-      <ol class="timeline">
-        <li>
-          <span class="tl-year">2024<span>3 月</span></span>
-          <div class="tl-body">
-            <h3>邱比特朋友牽起的線</h3>
-            <p>他在美國，我在台灣，從沒見過面的我們卻很聊得來。可能是興趣相似，也可能是我們都有愛冒險的精神。</p>
-          </div>
-        </li>
-        <li>
-          <span class="tl-year">2024<span>8 月</span></span>
-          <div class="tl-body">
-            <h3>為彼此勇敢一次</h3>
-            <p>文字的對話讓我們越來越熟悉。我們開始想，或許可以為彼此勇敢一次。</p>
-          </div>
-        </li>
-        <li>
-          <span class="tl-year">2025<span>4 月</span></span>
-          <div class="tl-body">
-            <h3>第一次見面</h3>
-            <p>他回到台灣，我們終於見面了。像是青梅竹馬一般，依舊話不落地。</p>
-          </div>
-        </li>
-        <li>
-          <span class="tl-year">2025<span>10 月</span></span>
-          <div class="tl-body">
-            <h3>極光下的那句話</h3>
-            <p>這次換我鼓起勇氣，獨自飛到美國見他。這是我們第二次見面，在一個極光下的夜晚，他問我要不要一起過下半輩子。</p>
-          </div>
-        </li>
-      </ol>
+    </fieldset>
+    <fieldset class="field">
+      <legend>是否需要紙本喜帖</legend>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="paper" value="需要"><span>需要</span></label>
+        <label class="choice"><input type="radio" name="paper" value="不需要"><span>不需要</span></label>
+      </div>
+      <div id="paperFields" hidden>
+        <label>收件姓名<input type="text" name="postName"></label>
+        <label>聯絡電話<input type="tel" name="postPhone" autocomplete="tel"></label>
+        <label>收件地址<input type="text" name="postAddress" autocomplete="street-address"></label>
+      </div>
+    </fieldset>
+    <div class="field">
+      <label for="fMsg">給新人祝福的話</label>
+      <textarea id="fMsg" name="message" rows="4"></textarea>
     </div>
-  </section>
+    <p class="error" id="formError" role="alert" hidden></p>
+    <button type="submit" class="btn solid submit" id="submitBtn">送出回覆</button>
+  </form>
 
-  <div class="tile-strip" aria-hidden="true"></div>
-
-  <section class="info" id="info">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">The Day</p>
-        <h2>婚禮資訊</h2>
-      </div>
-
-      <div class="when">
-        <p class="big">2027 年 7 月 24 日（六）</p>
-        <p class="countdown" id="cd" hidden>距離婚禮還有<b id="days">—</b>天</p>
-      </div>
-
-      <ul class="schedule">
-        <li><time>11:30</time><span>賓客報到、入座</span></li>
-        <li><time>12:00</time><span>婚禮儀式</span></li>
-        <li><time>12:30</time><span>午宴開席</span></li>
-        <li><time>15:00</time><span>賦歸</span></li>
-      </ul>
-
-      <div class="venue">
-        <h3>芳庭路壹號莊園</h3>
-        <p>406 台中市北屯區民政里芳庭路 1 號</p>
-      </div>
-      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8A%B3%E5%BA%AD%E8%B7%AF%E5%A3%B9%E8%99%9F%E8%8E%8A%E5%9C%92%20%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%8C%97%E5%B1%AF%E5%8D%80%E8%8A%B3%E5%BA%AD%E8%B7%AF1%E8%99%9F" target="_blank" rel="noopener">開啟地圖導航</a>
-    </div>
-  </section>
-
-  <section id="notes">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Good to Know</p>
-        <h2>注意事項</h2>
-      </div>
-      <dl class="notes">
-        <div class="note">
-          <dt>交通</dt>
-          <dd>莊園位於台中市北屯區芳庭路，建議事先規劃路線並預留交通時間。停車與接駁資訊確認後，我們會再通知大家。</dd>
-        </div>
-        <div class="note">
-          <dt>服裝</dt>
-          <dd>輕鬆得體即可。若方便，請避開全白與全黑的穿搭，其餘顏色都歡迎。</dd>
-        </div>
-        <div class="note">
-          <dt>用餐</dt>
-          <dd>如有素食或飲食禁忌，請在回覆時一併告知，我們會請場地事先安排。</dd>
-        </div>
-        <div class="note">
-          <dt>親子同行</dt>
-          <dd>歡迎帶小朋友一起來。需要兒童座椅請於回覆時告訴我們人數與年齡。</dd>
-        </div>
-        <div class="note">
-          <dt>賀禮</dt>
-          <dd>你的出席就是最好的祝福。現場設有簽到桌，若有心意可交給櫃台。</dd>
-        </div>
-        <div class="note">
-          <dt>拍照</dt>
-          <dd>儀式進行時，請將手機轉為靜音。其餘時間歡迎自由拍照，也請把照片分享給我們。</dd>
-        </div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="rsvp" id="rsvp">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">RSVP</p>
-        <h2>出席回覆</h2>
-      </div>
-      <div class="rsvp-box">
-        <p>請在 2027 年 6 月 15 日前，用 LINE 告訴我們你是否出席、同行人數，以及任何飲食需求。</p>
-        <div class="contact">
-          <span>LINE ID</span>
-          <code id="lineid">your_line_id</code>
-          <button class="btn ghost" id="copy" type="button">複製</button>
-          <span class="copy-state" id="copystate" role="status"></span>
-        </div>
-      </div>
-    </div>
-  </section>
+  <div class="done" id="done" hidden tabindex="-1">
+    <h3>已收到您的回覆</h3>
+    <p id="doneText"></p>
+    <p class="demo" id="demoNote" hidden>預覽模式：尚未設定 Google 表單，這筆回覆沒有送出。</p>
+    <dl id="doneList"></dl>
+    <button type="button" class="btn" id="editBtn">修改回覆</button>
+  </div>
+</section>
 </main>
 
-<div class="tile-strip" aria-hidden="true"></div>
-<footer class="foot">
-  <div class="wrap">
-    <p class="big">柏元 與 育瑄</p>
-    <p class="en-names">Bor Yuan &amp; Yu Hsuan</p>
-    <p>2027.07.24　期待在婚禮上見到你</p>
-  </div>
+<footer>
+  <p>Bor-Yuan &amp; Yu-Hsuan</p>
+  <p>24 . 07 . 2027</p>
 </footer>
 
 <script>
-(function () {
-  try {
-    var target = new Date('2027-07-24T11:30:00+08:00');
-    var d = Math.ceil((target - new Date()) / 86400000);
-    if (d > 0) {
-      document.getElementById('days').textContent = d;
-      document.getElementById('cd').hidden = false;
-    }
-  } catch (e) {}
+(() => {
+"use strict";
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const el = (tag, text, cls) => { const n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; };
+const params = new URLSearchParams(location.search);
+const guestName = (params.get("to") || "").trim().slice(0, 40);
+const store = {
+  get(){ try { return JSON.parse(localStorage.getItem("wedding-rsvp-20270724")); } catch { return null; } },
+  set(v){ try { localStorage.setItem("wedding-rsvp-20270724", JSON.stringify(v)); } catch {} }
+};
 
-  var btn = document.getElementById('copy');
-  var state = document.getElementById('copystate');
-  var idEl = document.getElementById('lineid');
-  btn.addEventListener('click', function () {
-    var text = idEl.textContent;
-    function fallback() {
-      try {
-        var r = document.createRange();
-        r.selectNodeContents(idEl);
-        var s = window.getSelection();
-        s.removeAllRanges();
-        s.addRange(r);
-        state.textContent = '已選取，請手動複製';
-      } catch (e) {}
-    }
-    try {
-      navigator.clipboard.writeText(text).then(function () {
-        state.textContent = '已複製';
-      }, fallback);
-    } catch (e) { fallback(); }
+/* ---------- 封面 ---------- */
+const cover = $("#cover"), main = $("main");
+let opened = false;
+function openCover(){
+  if (opened) return; opened = true;
+  cover.classList.add("open");
+  document.body.classList.remove("locked");
+  main.inert = false;
+  setTimeout(() => cover.hidden = true, 1050);
+}
+main.inert = true;
+if (guestName) { $("#coverTo").textContent = "敬邀 " + guestName; $("#coverTo").hidden = false; }
+cover.addEventListener("click", openCover);   // 輕觸任何位置或按鈕皆可
+$("#skipBtn").addEventListener("click", openCover);
+let startY = null;
+cover.addEventListener("touchstart", e => startY = e.touches[0].clientY, { passive:true });
+cover.addEventListener("touchend", e => { if (startY !== null && startY - e.changedTouches[0].clientY > 40) openCover(); });
+cover.addEventListener("wheel", e => { if (e.deltaY > 0) openCover(); }, { passive:true });
+addEventListener("keydown", e => { if (!opened && e.key === "Escape") openCover(); });
+
+/* ---------- 倒數 ---------- */
+const target = new Date(SITE.start).getTime();
+const pad = n => String(n).padStart(2, "0");
+function tick(){
+  const s = Math.max(0, Math.floor((target - Date.now()) / 1000));
+  $("#cdD").textContent = Math.floor(s / 86400);
+  $("#cdH").textContent = pad(Math.floor(s / 3600) % 24);
+  $("#cdM").textContent = pad(Math.floor(s / 60) % 60);
+  $("#cdS").textContent = pad(s % 60);
+}
+tick(); setInterval(tick, 1000);
+
+/* ---------- 藝廊與燈箱（左右切換限同一組） ---------- */
+const urlOf = p => (window.PHOTO_DATA || {})[p.src] || p.src;
+const lb = $("#lightbox"), lbImg = $("#lbImg");
+let set = [], cur = 0;
+const show = i => {
+  cur = (i + set.length) % set.length;
+  lbImg.src = urlOf(set[cur]); lbImg.alt = set[cur].alt;
+  $("#lbCount").textContent = `${cur + 1} / ${set.length}`;
+};
+if (!GALLERY.length) {   // 尚未放照片：顯示一個空畫框
+  const frame = el("div", null, "art empty");
+  frame.append(el("span", "婚紗照即將公開"));
+  $("#galleryWall").append(frame);
+  $("#galleryEnd").hidden = true;
+}
+GALLERY.forEach(g => {
+  const box = el("div", null, "set " + g.layout);
+  g.photos.forEach((p, i) => {
+    const b = el("button", null, "art"); b.type = "button";
+    const img = el("img"); img.width = p.w; img.height = p.h; img.alt = p.alt; img.loading = "lazy"; img.src = urlOf(p);
+    b.append(img);
+    b.addEventListener("click", () => { set = g.photos; show(i); lb.showModal(); });
+    box.append(b);
   });
+  $("#galleryWall").append(box);
+});
+$("#lbPrev").onclick = () => show(cur - 1);
+$("#lbNext").onclick = () => show(cur + 1);
+$("#lbClose").onclick = () => lb.close();
+lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+lb.addEventListener("keydown", e => { if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
+let lbX = 0;
+lbImg.addEventListener("touchstart", e => lbX = e.touches[0].clientX, { passive:true });
+lbImg.addEventListener("touchend", e => { const d = e.changedTouches[0].clientX - lbX; if (Math.abs(d) > 40) show(cur + (d < 0 ? 1 : -1)); });
+
+/* ---------- 行事曆 ---------- */
+const stamp = d => new Date(d).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+const title = "蘇柏元 & 劉育瑄 婚禮";
+const location_ = SITE.venueName + "，" + SITE.address;
+$("#gcalBtn").href = "https://calendar.google.com/calendar/render?" + new URLSearchParams({
+  action:"TEMPLATE", text:title, dates: stamp(SITE.start) + "/" + stamp(SITE.end), location: location_, details:"敬備喜筵，恭請闔第光臨"
+});
+$("#icsBtn").onclick = () => {
+  const esc = s => s.replace(/[\\;,]/g, "\\$&");
+  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//BorYuan YuHsuan//Wedding//ZH","BEGIN:VEVENT",
+    "UID:wedding-20270724@boryuan-yuhsuan","DTSTAMP:" + stamp(Date.now()),
+    "DTSTART:" + stamp(SITE.start),"DTEND:" + stamp(SITE.end),
+    "SUMMARY:" + esc(title),"LOCATION:" + esc(location_),
+    "BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:" + esc(title),"END:VALARM",
+    "END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a = el("a");
+  a.href = URL.createObjectURL(new Blob([ics], { type:"text/calendar;charset=utf-8" }));
+  a.download = "wedding-20270724.ics";
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+};
+
+/* ---------- 座位表 ---------- */
+if (SITE.seatingPublished || params.get("preview") === "seats") {
+  $("#seatMap").hidden = false;
+  const zones = { main:$("#zoneMain"), left:$("#zoneLeft"), right:$("#zoneRight") };
+  const detail = $("#tableDetail");
+  let query = "";
+  const norm = s => String(s).replace(/\s/g, "").toLowerCase();
+  const tables = SEATING_DATA.map(t => {
+    const b = el("button", null, "table"); b.type = "button";
+    b.setAttribute("aria-pressed", "false");
+    b.setAttribute("aria-label", `${t.no} 桌 ${t.name}`);
+    b.append(el("b", t.no), el("span", t.name));
+    (zones[t.area] || zones.left).append(b);
+    const item = { t, b };
+    b.onclick = () => select(item);
+    return item;
+  });
+  function select(item){
+    tables.forEach(x => x.b.setAttribute("aria-pressed", String(x === item)));
+    const ul = el("ul");
+    item.t.guests.forEach(g => ul.append(el("li", g, query && norm(g).includes(query) ? "me" : "")));
+    detail.replaceChildren(el("h3", item.t.area === "main" ? item.t.name : `第 ${item.t.no} 桌｜${item.t.name}`), ul);
+  }
+  $("#seatQuery").addEventListener("input", e => {
+    query = norm(e.target.value);
+    const hits = tables.filter(({ t }) => query && [t.name, ...t.guests].some(s => norm(s).includes(query)));
+    tables.forEach(x => { x.b.classList.toggle("hit", hits.includes(x)); x.b.setAttribute("aria-pressed", "false"); });
+    $("#seatMsg").textContent = !query ? "" : !hits.length ? "找不到相符的姓名，請試試只輸入名字，或詢問接待人員。"
+      : "座位在：" + hits.map(h => h.t.area === "main" ? h.t.name : `第 ${h.t.no} 桌（${h.t.name}）`).join("、");
+    if (hits.length === 1) select(hits[0]);
+    else detail.replaceChildren(el("p", "點選任一圓桌，查看桌名與賓客名單。"));
+    if (hits.length === 1) hits[0].b.setAttribute("aria-pressed", "false"); // 保留發光效果
+  });
+} else {
+  $("#seatSoon").hidden = false;
+}
+
+/* ---------- RSVP ---------- */
+const form = $("#rsvpForm"), done = $("#done");
+const counts = { partySize:1, vegetarian:0, childSeats:0 };
+const val = n => form.elements[n].value.trim();
+
+function renderSteppers(){
+  counts.partySize = Math.min(20, Math.max(1, counts.partySize));
+  ["vegetarian","childSeats"].forEach(k => counts[k] = Math.min(counts.partySize, Math.max(0, counts[k])));
+  $$(".step-row").forEach(row => {
+    const k = row.dataset.key, v = counts[k];
+    const min = k === "partySize" ? 1 : 0, max = k === "partySize" ? 20 : counts.partySize;
+    $("output", row).textContent = v;
+    $('[data-d="-1"]', row).disabled = v <= min;
+    $('[data-d="1"]', row).disabled = v >= max;
+  });
+}
+$$(".step-row button").forEach(b => b.onclick = () => {
+  counts[b.closest(".step-row").dataset.key] += Number(b.dataset.d);
+  renderSteppers();
+});
+function syncFields(){
+  $("#attendFields").hidden = val("attend") === "無法出席";
+  $("#paperFields").hidden = val("paper") !== "需要";
+}
+form.addEventListener("change", syncFields);
+
+function collect(){
+  const yes = val("attend") === "我會出席", post = val("paper") === "需要";
+  return {
+    name: val("name"), attend: val("attend"),
+    partySize: yes ? counts.partySize : 0, vegetarian: yes ? counts.vegetarian : 0, childSeats: yes ? counts.childSeats : 0,
+    companions: yes ? val("companions") : "", side: val("side"), paper: val("paper"),
+    postName: post ? val("postName") : "", postPhone: post ? val("postPhone") : "", postAddress: post ? val("postAddress") : "",
+    message: val("message")
+  };
+}
+function validate(d){
+  if (!d.name) return ["請填寫您的姓名", "name"];
+  if (!d.attend) return ["請選擇是否出席", "attend"];
+  if (!d.side) return ["請選擇您是哪一方的親友", "side"];
+  if (!d.paper) return ["請選擇是否需要紙本喜帖", "paper"];
+  if (d.paper === "需要") {
+    if (!d.postName) return ["請填寫收件姓名", "postName"];
+    if (!/^[0-9+\-()#\s]{8,20}$/.test(d.postPhone)) return ["請填寫正確的聯絡電話", "postPhone"];
+    if (!d.postAddress) return ["請填寫收件地址", "postAddress"];
+  }
+  return null;
+}
+function showDone(d, demo){
+  form.hidden = true; done.hidden = false;
+  $("#demoNote").hidden = !demo;
+  $("#doneText").textContent = d.attend === "我會出席" ? `${d.name}，期待與您相見。` : `${d.name}，謝謝您的祝福。`;
+  const rows = [["出席", d.attend]];
+  if (d.attend === "我會出席") rows.push(["人數", `${d.partySize} 位`], ["素食", `${d.vegetarian} 位`], ["兒童座椅", `${d.childSeats} 張`]);
+  if (d.companions) rows.push(["同行親友", d.companions]);
+  rows.push(["身分", d.side], ["紙本喜帖", d.paper]);
+  if (d.paper === "需要") rows.push(["收件資訊", `${d.postName}　${d.postPhone}\n${d.postAddress}`]);
+  if (d.message) rows.push(["祝福", d.message]);
+  $("#doneList").replaceChildren(...rows.flatMap(([k, v]) => [el("dt", k), el("dd", v)]));
+}
+function fill(d){
+  Object.keys(d).forEach(k => { if (!(k in counts) && form.elements[k]) form.elements[k].value = d[k]; });
+  Object.keys(counts).forEach(k => counts[k] = d[k] || (k === "partySize" ? 1 : 0));
+  renderSteppers(); syncFields();
+}
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const d = collect(), err = validate(d), box = $("#formError");
+  box.hidden = !err;
+  if (err) {
+    box.textContent = err[0];
+    const f = form.elements[err[1]]; (f.length ? f[0] : f).focus();
+    return;
+  }
+  const btn = $("#submitBtn");
+  btn.disabled = true; btn.textContent = "送出中…";
+  const demo = GOOGLE_FORM_CONFIG.formResponseUrl.includes("請替換");
+  try {
+    if (!demo) {
+      const body = new URLSearchParams();
+      Object.entries(GOOGLE_FORM_CONFIG.entries).forEach(([k, id]) => { if (d[k] !== "") body.append(id, d[k]); });
+      // no-cors：不跳頁；瀏覽器讀不到 Google 的回應，只能偵測網路中斷
+      await fetch(GOOGLE_FORM_CONFIG.formResponseUrl, { method:"POST", mode:"no-cors", body });
+      store.set({ ...d, invitee: guestName });
+    }
+    showDone(d, demo);
+    done.focus({ preventScroll:true });
+    $("#rsvp").scrollIntoView();
+  } catch {
+    box.textContent = "送出失敗，請確認網路連線後再按一次「送出回覆」。"; box.hidden = false;
+  } finally {
+    btn.disabled = false; btn.textContent = "送出回覆";
+  }
+});
+$("#editBtn").onclick = () => { done.hidden = true; form.hidden = false; $("#fName").focus(); };
+
+renderSteppers();
+const saved = store.get();
+if (SITE.rsvpClosed) {
+  form.hidden = true; $("#rsvpClosed").hidden = false;
+} else if (saved && (!guestName || guestName === saved.name || guestName === saved.invitee)) {
+  fill(saved); showDone(saved, false);
+} else if (guestName) {
+  form.elements.name.value = guestName;
+}
 })();
 </script>
-
 </body>
 </html>
