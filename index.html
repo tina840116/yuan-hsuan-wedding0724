@@ -447,7 +447,8 @@ footer p+p{font:400 1.1rem var(--en2);letter-spacing:.14em}
   </ol>
   <div class="btn-row">
     <a class="btn solid" id="gcalBtn" target="_blank" rel="noopener">加入 Google 日曆</a>
-    <button type="button" class="btn" id="icsBtn">下載 Apple 日曆 (.ics)</button>
+    <!-- 行事曆內容在 wedding.ics，改時間時要一起改 -->
+    <a class="btn" id="icsBtn" href="wedding.ics">加入 Apple 日曆</a>
   </div>
 </section>
 
@@ -662,20 +663,6 @@ const location_ = SITE.venueName + "，" + SITE.address;
 $("#gcalBtn").href = "https://calendar.google.com/calendar/render?" + new URLSearchParams({
   action:"TEMPLATE", text:title, dates: stamp(SITE.start) + "/" + stamp(SITE.end), location: location_, details:"敬備喜筵，恭請闔第光臨"
 });
-$("#icsBtn").onclick = () => {
-  const esc = s => s.replace(/[\\;,]/g, "\\$&");
-  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//BorYuan YuHsuan//Wedding//ZH","BEGIN:VEVENT",
-    "UID:wedding-20270724@boryuan-yuhsuan","DTSTAMP:" + stamp(Date.now()),
-    "DTSTART:" + stamp(SITE.start),"DTEND:" + stamp(SITE.end),
-    "SUMMARY:" + esc(title),"LOCATION:" + esc(location_),
-    "BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:" + esc(title),"END:VALARM",
-    "END:VEVENT","END:VCALENDAR"].join("\r\n");
-  const a = el("a");
-  a.href = URL.createObjectURL(new Blob([ics], { type:"text/calendar;charset=utf-8" }));
-  a.download = "wedding-20270724.ics";
-  document.body.append(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-};
 
 /* ---------- 座位表 ---------- */
 if (SITE.seatingPublished || params.get("preview") === "seats") {
