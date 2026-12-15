@@ -49,21 +49,46 @@ const SITE = {
   address:   "406 台中市北屯區民政里芳庭路1號"
 };
 
-/* ③ 座位表（目前是示範名單，婚禮前直接貼上正式名單）
-   area："main" 主桌｜"left" 左側（男方）｜"right" 右側（女方）
+/* ③ 座位表名單（目前是示範名單，婚禮前直接貼上正式名單）
+   每桌一筆：no 桌號（要和下面 FLOORPLAN 的桌號一致，主桌是 "主"）
+            name 桌名（可留空 ""）｜area 位置說明（可留空 ""，例如 "舞台右前方"）
+            guests 賓客名單（空的會顯示「名單更新中」）
    ⚠️ GitHub Pages 是公開網頁，即使座位表尚未公布，原始碼仍看得到名單。
       正式名單請在公布當週再貼上，並可用暱稱或遮字（王○明）。 */
 const SEATING_DATA = [
-  { no: "主", name: "主桌",       area: "main",  guests: ["蘇柏元", "劉育瑄", "雙方家長"] },
-  { no: 1,  name: "男方親友 1",   area: "left",  guests: ["示範賓客 王大明", "示範賓客 王小美"] },
-  { no: 2,  name: "男方親友 2",   area: "left",  guests: ["示範賓客 陳志豪"] },
-  { no: 3,  name: "男方同事桌",   area: "left",  guests: ["示範賓客 林怡君"] },
-  { no: 4,  name: "大學同學桌",   area: "left",  guests: ["示範賓客 張家瑋"] },
-  { no: 5,  name: "女方親友 1",   area: "right", guests: ["示範賓客 李淑芬"] },
-  { no: 6,  name: "女方親友 2",   area: "right", guests: ["示範賓客 黃建宏"] },
-  { no: 7,  name: "女方同事桌",   area: "right", guests: ["示範賓客 吳佩珊"] },
-  { no: 8,  name: "高中同學桌",   area: "right", guests: ["示範賓客 許雅婷"] }
+  { no: "主", name: "主桌",       area: "舞台旁", guests: ["蘇柏元", "劉育瑄", "雙方家長"] },
+  { no: 1,  name: "男方親友 1",   area: "", guests: ["示範賓客 王大明", "示範賓客 王小美"] },
+  { no: 2,  name: "女方親友 1",   area: "", guests: ["示範賓客 李淑芬"] },
+  { no: 3,  name: "大學同學桌",   area: "", guests: ["示範賓客 王小明", "示範賓客 張家瑋"] },
+  { no: 4,  name: "", area: "", guests: [] },
+  { no: 5,  name: "", area: "", guests: [] },
+  { no: 6,  name: "", area: "", guests: [] },
+  { no: 7,  name: "", area: "", guests: [] },
+  { no: 8,  name: "", area: "", guests: [] },
+  { no: 9,  name: "", area: "", guests: [] },
+  { no: 10, name: "", area: "", guests: [] },
+  { no: 11, name: "", area: "", guests: [] },
+  { no: 12, name: "", area: "", guests: [] },
+  { no: 13, name: "", area: "", guests: [] },
+  { no: 14, name: "", area: "", guests: [] },
+  { no: 15, name: "", area: "", guests: [] },
+  { no: 16, name: "", area: "", guests: [] },
+  { no: 17, name: "", area: "", guests: [] },
+  { no: 18, name: "", area: "", guests: [] },
+  { no: 19, name: "", area: "", guests: [] }
 ];
+
+/* ③-2 座位圖的桌位位置：依場地平面圖量出，一般不用改
+   格式 桌號: [x, y]。編號方式：由上到下、由右（舞台側）到左。
+   想換編號：直接改前面的數字，並讓 SEATING_DATA 的 no 對應即可。 */
+const FLOORPLAN = {
+  "主": [385, 300],
+  1: [372.5, 163],  2: [294.6, 163],  3: [216.5, 163],  4: [141.4, 163],
+  5: [335.5, 243],  6: [275.4, 243],  7: [212.5, 243],  8: [147.4, 243],
+  9: [101.9, 285],
+  10: [335.6, 356], 11: [270, 356],   12: [160.5, 356], 13: [102.2, 356],
+  14: [430.9, 438], 15: [371.5, 438], 16: [312.6, 438], 17: [251.4, 438], 18: [159.5, 438], 19: [101.5, 438]
+};
 
 /* ④ 婚紗藝廊：照片和 index.html 放同一層，用同檔名覆蓋即可換照片（大小寫需一致）
    版型："stack" 一張大圖＋兩張｜"duo" 兩張橫幅錯落｜"twin" 上面一張橫幅、下面兩張直幅並排
@@ -232,25 +257,47 @@ input[type=text],input[type=tel],textarea{width:100%;background:transparent;bord
 textarea{border:1px solid var(--line);padding:12px;resize:vertical}
 input:focus,textarea:focus{outline:none;border-color:var(--gold-deep);box-shadow:0 1px 0 var(--gold-deep)}
 .seat-msg{min-height:2em;font-family:var(--serif);color:var(--gold-deep);margin:8px 0}
-.hall{border:1px solid var(--ink);outline:1px solid var(--line);outline-offset:5px;padding:14px 10px 12px;max-width:600px;margin:0 auto}
-.stage{background:var(--ink);color:var(--paper);text-align:center;font:400 1.05rem var(--en2);letter-spacing:.18em;padding:9px;margin:0 12%}
-.main-zone{display:flex;justify-content:center;margin:16px 0}
-.floor{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:6px}
-.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 4px;align-content:start;justify-items:center}
-.side h3{grid-column:1/-1;font:500 .8rem var(--serif);color:var(--muted)}
-.aisle{background:linear-gradient(90deg,transparent,rgba(183,161,166,.3),transparent);border-inline:1px dashed var(--mauve);writing-mode:vertical-rl;text-align:center;font:400 .95rem var(--en2);letter-spacing:.3em;color:var(--muted)}
-.table{width:min(100%,76px);aspect-ratio:1;border-radius:50%;border:1px solid var(--ink);background:var(--paper);box-shadow:0 0 0 4px var(--paper),0 0 0 5px var(--line);padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
-.table b{font:400 1.35rem var(--en)}
-.table span{font:400 .62rem var(--serif);text-align:center;text-wrap:balance}
-.main-zone .table{width:96px;border-color:var(--gold-deep);box-shadow:0 0 0 4px var(--paper),0 0 0 6px var(--gold)}
-.table[aria-pressed=true]{background:var(--ink);color:var(--paper)}
-.table.hit{background:#F0E4C9;color:var(--ink);animation:ping 1.1s ease-in-out infinite}
-@keyframes ping{0%,100%{box-shadow:0 0 0 3px var(--gold),0 0 8px 3px rgba(169,143,98,.4);transform:translateY(0)}50%{box-shadow:0 0 0 3px var(--gold),0 0 22px 10px rgba(169,143,98,.7);transform:translateY(-6px)}}
-.entrance{text-align:center;font:400 .95rem var(--en2);letter-spacing:.2em;color:var(--muted);margin-top:18px}
+.plan{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.plan .floor{fill:#fff}
+.plan .wall{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round}
+.plan .wall.thin{stroke:var(--line);stroke-width:1}
+.plan .street{fill:#F1ECE4}
+.plan .lbl{font:400 12px var(--serif);letter-spacing:.2em;text-anchor:middle;fill:var(--ink)}
+.plan .lbl.muted{fill:var(--muted)}
+.plan .carpet{fill:none;stroke:var(--mauve);stroke-width:16;stroke-opacity:.22;stroke-linejoin:round}
+.plan .carpet-line{fill:none;stroke:var(--mauve);stroke-width:1.8;stroke-linejoin:round}
+.plan .stage{fill:var(--ink)}
+.plan .stage-t{font:500 15px var(--serif);fill:var(--paper);text-anchor:middle}
+.plan .dots circle{fill:#fff;stroke:var(--gold-deep);stroke-width:1;opacity:.65}
+.plan .tbl{cursor:pointer;outline:none;transition:opacity .25s}
+.plan .tbl .ring{fill:none;stroke:var(--line);stroke-width:1}
+.plan .tbl .disc{fill:#fff;stroke:var(--ink);stroke-width:1.3;transition:fill .2s}
+.plan .tbl .no{font:400 17px var(--en);font-variant-numeric:lining-nums;text-anchor:middle;fill:var(--ink);pointer-events:none}
+.plan .tbl.main .disc{stroke:var(--gold-deep);stroke-width:1.6}
+.plan .tbl.main .ring{stroke:var(--gold)}
+.plan .tbl.main .no{font:600 14px var(--serif);letter-spacing:.08em}
+.plan .tbl .halo{fill:none;stroke:var(--gold);stroke-width:2.5;opacity:0;pointer-events:none;transform-box:fill-box;transform-origin:center}
+.plan .tbl .body{transform-box:fill-box;transform-origin:center}
+@media (hover:hover){.plan .tbl:hover .disc{fill:#F6F1E7}}
+.plan .tbl:focus-visible .ring{stroke:var(--gold-deep);stroke-width:2.5}
+.plan .tbl[aria-pressed=true] .disc{fill:var(--ink)}
+.plan .tbl[aria-pressed=true] .no{fill:var(--paper)}
+.plan .tbl.hit .disc{fill:#F0E4C9;stroke:var(--gold-deep)}
+.plan .tbl.hit .no{fill:var(--ink)}
+.plan .tbl.hit .halo{animation:halo 1.4s ease-out infinite}
+.plan .tbl.hit .body{animation:bob 1.4s ease-in-out infinite}
+.plan.searching .tbl:not(.hit){opacity:.35}
+@keyframes halo{0%{transform:scale(1);opacity:.85}100%{transform:scale(1.9);opacity:0}}
+@keyframes bob{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 .table-detail{border-block:1px solid var(--ink);margin-top:28px;padding:18px 0}
 .table-detail h3{font-family:var(--serif)}
 .table-detail ul{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:2px 12px}
 .table-detail li.me{background:#F0E4C9}
+.table-detail .area,.table-detail .count{color:var(--muted);font-size:.88rem;line-height:1.7}
+.table-detail ul.results{display:block}
+.table-detail .results li{border-top:1px solid var(--line)}
+.table-detail .results button{width:100%;min-height:48px;text-align:left;background:none;border:0;padding:10px 2px;font-family:var(--serif)}
+.table-detail .results strong{margin-right:1em;color:var(--gold-deep)}
 .note{font-size:.8rem;color:var(--muted);margin-top:14px}
 .notice{border-block:1px solid var(--ink);text-align:center;padding:44px 10px;font-family:var(--serif)}
 .notice h3{font-size:1.3rem;margin-bottom:8px}
@@ -328,7 +375,8 @@ footer p+p{font:400 1.1rem var(--en2);letter-spacing:.14em}
   html{scroll-behavior:auto}
   #cover{transition:opacity .2s}
   #cover.open{transform:none}
-  .table.hit{animation:none;box-shadow:0 0 0 5px var(--gold)}
+  .plan .tbl.hit .halo{animation:none;opacity:.9;transform:scale(1.25)}
+  .plan .tbl.hit .body{animation:none}
 }
 </style>
 <noscript><style>#cover{display:none}</style></noscript>
@@ -465,16 +513,24 @@ footer p+p{font:400 1.1rem var(--en2);letter-spacing:.14em}
       <input type="text" id="seatQuery" placeholder="例如：王大明" autocomplete="off">
       <p class="seat-msg" id="seatMsg" aria-live="polite"></p>
     </div>
-    <div class="hall" aria-label="芳庭路壹號莊園 B廳座位示意圖">
-      <div class="stage">STAGE 主舞台</div>
-      <div class="main-zone" id="zoneMain"></div>
-      <div class="floor">
-        <div class="side" id="zoneLeft"><h3>男方親友區</h3></div>
-        <div class="aisle">AISLE 紅毯</div>
-        <div class="side" id="zoneRight"><h3>女方親友區</h3></div>
-      </div>
-      <div class="entrance">ENTRANCE 入口</div>
-    </div>
+    <!-- 座位圖：座標沿用場地平面圖；桌子由 FLOORPLAN 產生 -->
+    <svg class="plan" id="plan" viewBox="62 120 428 392" role="group" aria-label="芳庭路壹號莊園 B廳座位示意圖，共 20 桌">
+      <defs><marker id="arrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 1L9 5L0 9z" fill="#B7A1A6"/></marker></defs>
+      <rect class="floor" x="73.5" y="130.5" width="405" height="342"/>
+      <rect class="street" x="73.5" y="475" width="405" height="28"/>
+      <line class="wall thin" x1="73.5" y1="503" x2="479" y2="503"/>
+      <path class="wall" d="M182 472.5H73.5V130.5H479V472.5H232"/>
+      <text class="lbl" x="207" y="489" dy=".35em">入口</text>
+      <text class="lbl muted" x="330" y="489" dy=".35em">街道</text>
+      <path class="carpet" d="M207 472V301H342"/>
+      <path class="carpet-line" d="M207 458V301H340" marker-end="url(#arrowHead)"/>
+      <text class="lbl muted" x="274" y="287">紅毯</text>
+      <rect class="stage" x="423.5" y="245" width="54" height="108"/>
+      <text class="stage-t" x="450.5" y="288" dy=".35em">舞</text>
+      <text class="stage-t" x="450.5" y="312" dy=".35em">台</text>
+      <g class="dots"><circle cx="87.2" cy="205.2" r="5.5"/><circle cx="170.7" cy="207.5" r="5.5"/><circle cx="242" cy="207.4" r="5.5"/><circle cx="323.4" cy="208.6" r="5.5"/><circle cx="372.9" cy="209.1" r="5.5"/><circle cx="85.5" cy="396.4" r="5.5"/><circle cx="167.7" cy="397.4" r="5.5"/><circle cx="242.9" cy="397.3" r="5.5"/><circle cx="321.3" cy="397.6" r="5.5"/><circle cx="370.7" cy="397.4" r="5.5"/></g>
+      <g id="tableLayer"></g>
+    </svg>
     <div class="table-detail" id="tableDetail" aria-live="polite"><p>點選任一圓桌，查看桌名與賓客名單。</p></div>
     <p class="note">本圖為示意配置，實際位置請以現場指引為準。</p>
   </div>
@@ -667,36 +723,87 @@ $("#gcalBtn").href = "https://calendar.google.com/calendar/render?" + new URLSea
 /* ---------- 座位表 ---------- */
 if (SITE.seatingPublished || params.get("preview") === "seats") {
   $("#seatMap").hidden = false;
-  const zones = { main:$("#zoneMain"), left:$("#zoneLeft"), right:$("#zoneRight") };
-  const detail = $("#tableDetail");
-  let query = "";
-  const norm = s => String(s).replace(/\s/g, "").toLowerCase();
-  const tables = SEATING_DATA.map(t => {
-    const b = el("button", null, "table"); b.type = "button";
-    b.setAttribute("aria-pressed", "false");
-    b.setAttribute("aria-label", `${t.no} 桌 ${t.name}`);
-    b.append(el("b", t.no), el("span", t.name));
-    (zones[t.area] || zones.left).append(b);
-    const item = { t, b };
-    b.onclick = () => select(item);
+  const svgEl = (tag, attrs, text) => {
+    const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    Object.entries(attrs || {}).forEach(([k, v]) => n.setAttribute(k, v));
+    if (text != null) n.textContent = text;
+    return n;
+  };
+  const norm = s => String(s).replace(/\s+/g, "").toLowerCase();
+  const plan = $("#plan"), detail = $("#tableDetail"), input = $("#seatQuery"), msg = $("#seatMsg");
+  const HINT = "點選任一圓桌，查看桌名與賓客名單。";
+  const byNo = new Map(SEATING_DATA.map(t => [String(t.no), t]));
+  const shortOf = t => t.main ? "主桌" : `第 ${t.no} 桌`;
+  const titleOf = t => t.main ? (t.name || "主桌") : shortOf(t) + (t.name ? `｜${t.name}` : "");
+  let query = "", hits = [], selected = null;
+
+  // 桌子以 FLOORPLAN 為準：名單沒貼的桌子也會畫出來，顯示「名單更新中」
+  const tables = Object.entries(FLOORPLAN).map(([no, [x, y]]) => {
+    const d = byNo.get(no) || {};
+    const t = { no, main: no === "主", name: d.name || "", area: d.area || "", guests: d.guests || [] };
+    const r = t.main ? 27 : 24.5;
+    const g = svgEl("g", { class: "tbl" + (t.main ? " main" : ""), role: "button", tabindex: "0", "aria-pressed": "false",
+      "aria-label": `${titleOf(t)}，${t.guests.length ? t.guests.length + " 位賓客" : "名單更新中"}` });
+    const body = svgEl("g", { class: "body" });
+    body.append(svgEl("circle", { class: "ring", r: r + 3.5 }), svgEl("circle", { class: "disc", r }),
+      svgEl("text", { class: "no", dy: ".35em" }, t.main ? "主桌" : t.no));
+    g.append(svgEl("circle", { class: "halo", r }), body, svgEl("title", {}, titleOf(t)));
+    const spot = svgEl("g", { transform: `translate(${x} ${y})` });
+    spot.append(g);
+    $("#tableLayer").append(spot);
+    const item = { t, g };
+    g.addEventListener("click", () => select(item));
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(item); } });
     return item;
   });
+
   function select(item){
-    tables.forEach(x => x.b.setAttribute("aria-pressed", String(x === item)));
-    const ul = el("ul");
-    item.t.guests.forEach(g => ul.append(el("li", g, query && norm(g).includes(query) ? "me" : "")));
-    detail.replaceChildren(el("h3", item.t.area === "main" ? item.t.name : `第 ${item.t.no} 桌｜${item.t.name}`), ul);
+    selected = item;
+    tables.forEach(x => x.g.setAttribute("aria-pressed", String(x === item)));
+    renderDetail();
   }
-  $("#seatQuery").addEventListener("input", e => {
-    query = norm(e.target.value);
-    const hits = tables.filter(({ t }) => query && [t.name, ...t.guests].some(s => norm(s).includes(query)));
-    tables.forEach(x => { x.b.classList.toggle("hit", hits.includes(x)); x.b.setAttribute("aria-pressed", "false"); });
-    $("#seatMsg").textContent = !query ? "" : !hits.length ? "找不到相符的姓名，請試試只輸入名字，或詢問接待人員。"
-      : "座位在：" + hits.map(h => h.t.area === "main" ? h.t.name : `第 ${h.t.no} 桌（${h.t.name}）`).join("、");
-    if (hits.length === 1) select(hits[0]);
-    else detail.replaceChildren(el("p", "點選任一圓桌，查看桌名與賓客名單。"));
-    if (hits.length === 1) hits[0].b.setAttribute("aria-pressed", "false"); // 保留發光效果
-  });
+  function renderDetail(){
+    if (selected) {
+      const t = selected.t, ul = el("ul");
+      (t.guests.length ? t.guests : ["名單更新中"]).forEach(g =>
+        ul.append(el("li", g, query && t.guests.length && norm(g).includes(query) ? "me" : "")));
+      const parts = [el("h3", titleOf(t))];
+      if (t.area) parts.push(el("p", t.area, "area"));
+      if (t.guests.length) parts.push(el("p", `共 ${t.guests.length} 位`, "count"));
+      detail.replaceChildren(...parts, ul);
+    } else if (hits.length > 1) {
+      const ul = el("ul", null, "results");
+      hits.forEach(h => {
+        const names = h.t.guests.filter(g => norm(g).includes(query));
+        const li = el("li"), b = el("button"); b.type = "button";
+        b.append(el("strong", shortOf(h.t)), document.createTextNode(names.length ? names.join("、") : h.t.name));
+        b.addEventListener("click", () => select(h));
+        li.append(b); ul.append(li);
+      });
+      detail.replaceChildren(el("h3", `找到 ${hits.length} 桌相符，請點選確認`), ul);
+    } else {
+      detail.replaceChildren(el("p", HINT));
+    }
+  }
+  function runSearch(){
+    query = norm(input.value);
+    selected = null;
+    hits = query ? tables.filter(({ t }) => [t.name, ...t.guests].some(s => norm(s).includes(query))) : [];
+    tables.forEach(x => { x.g.classList.toggle("hit", hits.includes(x)); x.g.setAttribute("aria-pressed", "false"); });
+    plan.classList.toggle("searching", hits.length > 0);
+    msg.textContent = !query ? "" : !hits.length ? "找不到相符的姓名，請試著只輸入名字，或詢問現場接待人員。"
+      : hits.length === 1 ? `座位在：${titleOf(hits[0].t)}`
+      : `找到 ${hits.length} 桌：${hits.map(h => shortOf(h.t)).join("、")}`;
+    if (hits.length === 1) select(hits[0]); else renderDetail();
+  }
+  // 注音／拼音輸入法組字中不搜尋，選字完成才查
+  input.addEventListener("input", e => { if (!e.isComposing) runSearch(); });
+  input.addEventListener("compositionend", runSearch);
+  input.addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) input.blur(); });
+  // 專屬連結 ?to=姓名 且名單裡找得到時，自動帶入搜尋
+  if (guestName && tables.some(({ t }) => t.guests.some(g => norm(g).includes(norm(guestName))))) {
+    input.value = guestName; runSearch();
+  }
 } else {
   $("#seatSoon").hidden = false;
 }
